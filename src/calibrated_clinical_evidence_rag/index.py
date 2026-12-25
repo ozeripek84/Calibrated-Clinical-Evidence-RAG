@@ -32,6 +32,16 @@ class Hit:
     words_rank: int  # DEPTH + 1: not among the first DEPTH
 
 
+def record(hits: list[Hit]) -> dict:
+    """What is kept of a search: names and numbers, no text."""
+    return {
+        "cards": [h.card.id for h in hits],
+        "topics": [h.card.topic for h in hits],
+        "meaning": [round(h.meaning, 4) for h in hits],
+        "words_rank": [h.words_rank for h in hits],
+    }
+
+
 def words(text: str) -> list[str]:
     found = (w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP)
     return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in found]

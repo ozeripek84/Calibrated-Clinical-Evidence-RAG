@@ -48,46 +48,61 @@ def save(name: str, result: dict) -> None:
 
 
 def search() -> dict:
-    from calibrated_clinical_evidence_rag.index import index
+    """The six cards for every question; for the test questions also the cards of the control; and
+    how often each way of searching puts every needed card among the first three or six."""
+    from calibrated_clinical_evidence_rag.index import DEPTH, SHOWN, index, record
 
-    rows = []
-    for q in questions():
-        hits = index().search(q["question"])
-        rows.append(
-            {
-                "id": q["id"],
-                "cards": [h.card.id for h in hits],
-                "topics": [h.card.topic for h in hits],
-                "meaning": [round(h.meaning, 4) for h in hits],
-                "words_rank": [h.words_rank for h in hits],
-            }
-        )
-    return {"machine": HERE, "rows": rows}
+    everything = questions()
+    hits = {
+        q["id"]: index().search(q["question"], limit=len(guidelines.load())) for q in everything
+    }
 
+    def unrelated(q: dict) -> list:
+        """The cards of the next question that has nothing to do with this one."""
+        start = everything.index(q)
+        mine = {*q["cards"], *q["also"], *(h.card.id for h in hits[q["id"]][:SHOWN])}
+        for other in everything[start + 1 :] + everything[:start]:
+            cards = {h.card.id for h in hits[other["id"]][:SHOWN]}
+            chosen = [h for h in hits[q["id"]] if h.card.id in cards]
+            if not mine & cards and q["topic"] not in {h.card.topic for h in chosen}:
+                return chosen
+        raise ValueError(q)
 
-def wrong_cards(q: dict, everything: list[dict], found: dict) -> list[str]:
-    """Control: the cards of the next question that has nothing to do with this one."""
-    start = everything.index(q)
-    for other in everything[start + 1 :] + everything[:start]:
-        cards, topics = found[other["id"]]["cards"], found[other["id"]]["topics"]
-        mine = {*q["cards"], *q["also"], *found[q["id"]]["cards"]}
-        if q["topic"] not in topics and not mine & set(cards):
-            return cards
-    raise ValueError(q)
+    orders = {
+        "meaning": lambda h: h.meaning_rank,
+        "words": lambda h: h.words_rank,
+        "merged": lambda h: -1 / (60 + h.meaning_rank) - 1 / (60 + min(h.words_rank, DEPTH + 1)),
+    }
+    asked = [q for q in everything if q["cards"]]
+    compare = {}
+    for name, key in orders.items():
+        needed = []
+        for q in asked:
+            ids = [h.card.id for h in sorted(hits[q["id"]], key=key)]
+            places = [ids.index(card) + 1 for card in q["cards"]]
+            needed.append(max(places) if q["type"] == "conflict" else min(places))
+        compare[name] = {f"first {n}": sum(p <= n for p in needed) for n in (1, 3, SHOWN)}
+    return {
+        "machine": HERE,
+        "questions with an answer": len(asked),
+        "all needed cards among the": compare,
+        "unrelated": [
+            {"id": q["id"]} | record(unrelated(q)) for q in everything if q["part"] == "test"
+        ],
+        "rows": [{"id": q["id"]} | record(hits[q["id"]][:SHOWN]) for q in everything],
+    }
 
 
 def plan(what: str, part: str | None, runs: int) -> list[tuple[dict, str, int, list[str] | None]]:
     """(question, condition, run, cards). The control needs one run, and only on the test part."""
     if what == "abstracts":
         return [(q, "normal", 0, None) for q in abstracts.questions()]
-    everything, found = questions(), {row["id"]: row for row in load("search")["rows"]}
+    found = load("search")
+    cards = {row["id"]: row["cards"] for row in found["rows"]}
+    wrong = {row["id"]: row["cards"] for row in found["unrelated"]}
     chosen = questions(part)
-    jobs = [(q, "normal", run, found[q["id"]]["cards"]) for run in range(runs) for q in chosen]
-    return jobs + [
-        (q, "wrong guideline", 0, wrong_cards(q, everything, found))
-        for q in chosen
-        if q["part"] == "test"
-    ]
+    jobs = [(q, "normal", run, cards[q["id"]]) for run in range(runs) for q in chosen]
+    return jobs + [(q, "wrong guideline", 0, wrong[q["id"]]) for q in chosen if q["id"] in wrong]
 
 
 def ask(q: dict, run: int, cards: list | None, again: bool) -> tuple[Reply, list[Reply]]:
@@ -125,6 +140,10 @@ def run_all(jobs: list, log: Path, share: tuple[int, int], again: bool) -> list[
                 "tokens_out": sum(reply.tokens_out for reply in replies),
                 "seconds": round(time.perf_counter() - start, 1),
             }
+            if ids:
+                row["grades"] = [[library[i].strength, library[i].grade] for i in first.cards]
+            else:
+                row["label"] = q["cards"]
             done[q["id"], condition, run] = row
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
             file.flush()
@@ -134,7 +153,9 @@ def run_all(jobs: list, log: Path, share: tuple[int, int], again: bool) -> list[
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("what", choices=["search", "guidelines", "abstracts"])
     parser.add_argument("--part", choices=["development", "calibration", "test"])
     parser.add_argument("--runs", type=int, default=3)

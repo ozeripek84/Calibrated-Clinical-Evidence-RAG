@@ -1,5 +1,2930 @@
 {
  "machine": "Darwin arm64, 8 cores",
+ "questions with an answer": 158,
+ "all needed cards among the": {
+  "meaning": {
+   "first 1": 89,
+   "first 3": 145,
+   "first 6": 156
+  },
+  "words": {
+   "first 1": 60,
+   "first 3": 103,
+   "first 6": 121
+  },
+  "merged": {
+   "first 1": 81,
+   "first 3": 130,
+   "first 6": 154
+  }
+ },
+ "unrelated": [
+  {
+   "id": 118,
+   "cards": [
+    "uspstf-anxiety-adults-2023#1",
+    "uspstf-perinatal-depression-2019#1",
+    "uspstf-depression-adults-2023#2",
+    "uspstf-depression-adults-2023#1",
+    "uspstf-depression-children-2022#3",
+    "uspstf-depression-children-2022#1"
+   ],
+   "topics": [
+    "anxiety-adults",
+    "perinatal-depression",
+    "depression-adults",
+    "depression-adults",
+    "depression-children",
+    "depression-children"
+   ],
+   "meaning": [
+    0.5522,
+    0.5408,
+    0.5211,
+    0.5131,
+    0.4457,
+    0.4211
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 119,
+   "cards": [
+    "uspstf-perinatal-depression-2019#1",
+    "uspstf-anxiety-adults-2023#1",
+    "uspstf-depression-adults-2023#1",
+    "uspstf-depression-adults-2023#2",
+    "uspstf-depression-children-2022#3",
+    "uspstf-depression-children-2022#1"
+   ],
+   "topics": [
+    "perinatal-depression",
+    "anxiety-adults",
+    "depression-adults",
+    "depression-adults",
+    "depression-children",
+    "depression-children"
+   ],
+   "meaning": [
+    0.6069,
+    0.6034,
+    0.593,
+    0.5927,
+    0.5163,
+    0.4661
+   ],
+   "words_rank": [
+    21,
+    21,
+    9,
+    11,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 120,
+   "cards": [
+    "cdc-sti-2021#11",
+    "uspstf-syphilis-2022#1",
+    "cdc-sti-2021#3",
+    "cdc-sti-2021#2",
+    "cdc-sti-2021#4",
+    "cdc-sti-2021#10"
+   ],
+   "topics": [
+    "hepatitis-b",
+    "syphilis",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "pharyngeal-chlamydia-testing",
+    "anal-cancer-screening"
+   ],
+   "meaning": [
+    0.5513,
+    0.5411,
+    0.5291,
+    0.5231,
+    0.519,
+    0.5125
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 121,
+   "cards": [
+    "uspstf-anxiety-adults-2023#2",
+    "uspstf-anxiety-adults-2023#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-anxiety-children-2022#1",
+    "uspstf-alcohol-2018#2",
+    "uspstf-anxiety-children-2022#2"
+   ],
+   "topics": [
+    "anxiety-adults",
+    "anxiety-adults",
+    "drug-use",
+    "anxiety-children",
+    "alcohol",
+    "anxiety-children"
+   ],
+   "meaning": [
+    0.6706,
+    0.6657,
+    0.6077,
+    0.59,
+    0.5895,
+    0.5685
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 122,
+   "cards": [
+    "uspstf-syphilis-2022#1",
+    "cdc-sti-2021#11",
+    "cdc-sti-2021#2",
+    "cdc-sti-2021#10",
+    "cdc-sti-2021#3",
+    "cdc-sti-2021#4"
+   ],
+   "topics": [
+    "syphilis",
+    "hepatitis-b",
+    "chlamydia-gonorrhea",
+    "anal-cancer-screening",
+    "chlamydia-gonorrhea",
+    "pharyngeal-chlamydia-testing"
+   ],
+   "meaning": [
+    0.6429,
+    0.5438,
+    0.5274,
+    0.5244,
+    0.5237,
+    0.502
+   ],
+   "words_rank": [
+    21,
+    11,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 123,
+   "cards": [
+    "uspstf-syphilis-2022#1",
+    "cdc-sti-2021#11",
+    "cdc-sti-2021#3",
+    "cdc-sti-2021#2",
+    "cdc-sti-2021#10",
+    "cdc-sti-2021#4"
+   ],
+   "topics": [
+    "syphilis",
+    "hepatitis-b",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "anal-cancer-screening",
+    "pharyngeal-chlamydia-testing"
+   ],
+   "meaning": [
+    0.5605,
+    0.4768,
+    0.4645,
+    0.4532,
+    0.4501,
+    0.4323
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 124,
+   "cards": [
+    "uspstf-child-lipids-2023#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-diabetes-2015#1",
+    "uspstf-diabetes-2021#1",
+    "uspstf-scoliosis-2004#1",
+    "uspstf-child-diabetes-2022#1"
+   ],
+   "topics": [
+    "child-lipids",
+    "drug-use",
+    "diabetes",
+    "diabetes",
+    "scoliosis",
+    "child-diabetes"
+   ],
+   "meaning": [
+    0.58,
+    0.5683,
+    0.5605,
+    0.5569,
+    0.5565,
+    0.5408
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 125,
+   "cards": [
+    "uspstf-vision-older-adults-2022#1",
+    "uspstf-glaucoma-2022#1",
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-child-vision-2017#1",
+    "uspstf-breast-cancer-2016#5",
+    "uspstf-breast-cancer-2024#2"
+   ],
+   "topics": [
+    "vision-older-adults",
+    "glaucoma",
+    "breast-cancer",
+    "child-vision",
+    "breast-cancer",
+    "breast-cancer"
+   ],
+   "meaning": [
+    0.6162,
+    0.6098,
+    0.6086,
+    0.6082,
+    0.606,
+    0.5982
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 126,
+   "cards": [
+    "uspstf-aspirin-2016#4",
+    "uspstf-aspirin-2016#2",
+    "uspstf-aspirin-2016#1",
+    "uspstf-aspirin-2016#3",
+    "uspstf-aspirin-2022#1",
+    "uspstf-aspirin-2022#2"
+   ],
+   "topics": [
+    "aspirin",
+    "aspirin",
+    "aspirin",
+    "aspirin",
+    "aspirin",
+    "aspirin"
+   ],
+   "meaning": [
+    0.6205,
+    0.6127,
+    0.6041,
+    0.591,
+    0.5878,
+    0.5846
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 127,
+   "cards": [
+    "uspstf-syphilis-2022#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-scoliosis-2004#1",
+    "uspstf-eating-disorders-2022#1",
+    "uspstf-anxiety-children-2022#1",
+    "uspstf-depression-children-2022#3"
+   ],
+   "topics": [
+    "syphilis",
+    "drug-use",
+    "scoliosis",
+    "eating-disorders",
+    "anxiety-children",
+    "depression-children"
+   ],
+   "meaning": [
+    0.5763,
+    0.5756,
+    0.5695,
+    0.5661,
+    0.5558,
+    0.5484
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 128,
+   "cards": [
+    "uspstf-anxiety-children-2022#1",
+    "uspstf-scoliosis-2004#1",
+    "uspstf-syphilis-2022#1",
+    "uspstf-eating-disorders-2022#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-depression-children-2022#3"
+   ],
+   "topics": [
+    "anxiety-children",
+    "scoliosis",
+    "syphilis",
+    "eating-disorders",
+    "drug-use",
+    "depression-children"
+   ],
+   "meaning": [
+    0.6079,
+    0.6007,
+    0.5894,
+    0.5566,
+    0.5516,
+    0.5412
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 129,
+   "cards": [
+    "uspstf-anxiety-children-2022#1",
+    "uspstf-syphilis-2022#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-scoliosis-2004#1",
+    "uspstf-eating-disorders-2022#1",
+    "uspstf-depression-children-2022#3"
+   ],
+   "topics": [
+    "anxiety-children",
+    "syphilis",
+    "drug-use",
+    "scoliosis",
+    "eating-disorders",
+    "depression-children"
+   ],
+   "meaning": [
+    0.5603,
+    0.5472,
+    0.537,
+    0.5348,
+    0.5115,
+    0.5014
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 130,
+   "cards": [
+    "uspstf-scoliosis-2004#1",
+    "uspstf-anxiety-children-2022#1",
+    "uspstf-syphilis-2022#1",
+    "uspstf-drug-use-2020#2",
+    "uspstf-eating-disorders-2022#1",
+    "uspstf-depression-children-2022#3"
+   ],
+   "topics": [
+    "scoliosis",
+    "anxiety-children",
+    "syphilis",
+    "drug-use",
+    "eating-disorders",
+    "depression-children"
+   ],
+   "meaning": [
+    0.5846,
+    0.5753,
+    0.5646,
+    0.5605,
+    0.553,
+    0.5395
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 131,
+   "cards": [
+    "uspstf-oral-health-children-2023#1",
+    "uspstf-oral-health-children-2023#2",
+    "uspstf-child-maltreatment-2024#1",
+    "uspstf-dental-caries-2021#3",
+    "uspstf-dental-caries-2021#1",
+    "uspstf-dental-caries-2021#2"
+   ],
+   "topics": [
+    "oral-health-children",
+    "oral-health-children",
+    "child-maltreatment",
+    "dental-caries",
+    "dental-caries",
+    "dental-caries"
+   ],
+   "meaning": [
+    0.6292,
+    0.6181,
+    0.6026,
+    0.5768,
+    0.5084,
+    0.4932
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 132,
+   "cards": [
+    "uspstf-cervical-cancer-2018#2",
+    "uspstf-chlamydia-gonorrhea-2021#2",
+    "cdc-sti-2021#5",
+    "uspstf-chlamydia-gonorrhea-2021#1",
+    "cdc-sti-2021#1",
+    "uspstf-chlamydia-gonorrhea-2021#3"
+   ],
+   "topics": [
+    "cervical-cancer",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea"
+   ],
+   "meaning": [
+    0.5641,
+    0.5619,
+    0.5603,
+    0.5351,
+    0.5312,
+    0.4604
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 133,
+   "cards": [
+    "uspstf-cervical-cancer-2018#2",
+    "cdc-sti-2021#5",
+    "uspstf-chlamydia-gonorrhea-2021#2",
+    "uspstf-chlamydia-gonorrhea-2021#1",
+    "cdc-sti-2021#1",
+    "uspstf-chlamydia-gonorrhea-2021#3"
+   ],
+   "topics": [
+    "cervical-cancer",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea"
+   ],
+   "meaning": [
+    0.559,
+    0.5472,
+    0.545,
+    0.5256,
+    0.5192,
+    0.5171
+   ],
+   "words_rank": [
+    20,
+    14,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 134,
+   "cards": [
+    "cdc-hiv-2006#4",
+    "uspstf-rh-incompatibility-2004#1",
+    "uspstf-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#2",
+    "uspstf-gestational-diabetes-2021#1"
+   ],
+   "topics": [
+    "hiv",
+    "rh-incompatibility",
+    "diabetes",
+    "child-diabetes",
+    "gestational-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.6151,
+    0.6059,
+    0.5744,
+    0.5545,
+    0.5388,
+    0.5306
+   ],
+   "words_rank": [
+    13,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 135,
+   "cards": [
+    "uspstf-diabetes-2021#1",
+    "cdc-hiv-2006#4",
+    "uspstf-rh-incompatibility-2004#1",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#2"
+   ],
+   "topics": [
+    "diabetes",
+    "hiv",
+    "rh-incompatibility",
+    "gestational-diabetes",
+    "child-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.6433,
+    0.6109,
+    0.5796,
+    0.577,
+    0.561,
+    0.5529
+   ],
+   "words_rank": [
+    21,
+    20,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 136,
+   "cards": [
+    "cdc-hiv-2006#4",
+    "uspstf-rh-incompatibility-2004#1",
+    "uspstf-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#2",
+    "uspstf-gestational-diabetes-2021#1"
+   ],
+   "topics": [
+    "hiv",
+    "rh-incompatibility",
+    "diabetes",
+    "child-diabetes",
+    "gestational-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.5929,
+    0.5907,
+    0.5283,
+    0.513,
+    0.5077,
+    0.506
+   ],
+   "words_rank": [
+    18,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 137,
+   "cards": [
+    "uspstf-rh-incompatibility-2004#1",
+    "cdc-hiv-2006#4",
+    "uspstf-diabetes-2021#1",
+    "uspstf-gestational-diabetes-2021#2",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1"
+   ],
+   "topics": [
+    "rh-incompatibility",
+    "hiv",
+    "diabetes",
+    "gestational-diabetes",
+    "gestational-diabetes",
+    "child-diabetes"
+   ],
+   "meaning": [
+    0.5941,
+    0.5893,
+    0.5503,
+    0.5211,
+    0.5206,
+    0.5162
+   ],
+   "words_rank": [
+    21,
+    19,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 138,
+   "cards": [
+    "cdc-hiv-2006#4",
+    "uspstf-diabetes-2021#1",
+    "uspstf-rh-incompatibility-2004#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-gestational-diabetes-2021#2"
+   ],
+   "topics": [
+    "hiv",
+    "diabetes",
+    "rh-incompatibility",
+    "child-diabetes",
+    "gestational-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.5396,
+    0.5342,
+    0.5215,
+    0.5069,
+    0.4757,
+    0.4555
+   ],
+   "words_rank": [
+    15,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 139,
+   "cards": [
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-colorectal-cancer-2016#1",
+    "uspstf-colorectal-cancer-2021#2",
+    "uspstf-colorectal-cancer-2021#1",
+    "uspstf-colorectal-cancer-2021#3",
+    "uspstf-colorectal-cancer-2016#2"
+   ],
+   "topics": [
+    "breast-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer"
+   ],
+   "meaning": [
+    0.6141,
+    0.5811,
+    0.5781,
+    0.5772,
+    0.5608,
+    0.5434
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 140,
+   "cards": [
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-colorectal-cancer-2016#1",
+    "uspstf-colorectal-cancer-2021#2",
+    "uspstf-colorectal-cancer-2021#1",
+    "uspstf-colorectal-cancer-2021#3",
+    "uspstf-colorectal-cancer-2016#2"
+   ],
+   "topics": [
+    "breast-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer"
+   ],
+   "meaning": [
+    0.6719,
+    0.6155,
+    0.6107,
+    0.6053,
+    0.5986,
+    0.5914
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 141,
+   "cards": [
+    "uspstf-diabetes-2015#1",
+    "uspstf-hypertension-2021#1",
+    "uspstf-statins-2022#2",
+    "uspstf-statins-2022#1",
+    "uspstf-aspirin-2022#1",
+    "uspstf-child-blood-pressure-2020#1"
+   ],
+   "topics": [
+    "diabetes",
+    "hypertension",
+    "statins",
+    "statins",
+    "aspirin",
+    "child-blood-pressure"
+   ],
+   "meaning": [
+    0.7045,
+    0.7027,
+    0.6579,
+    0.6557,
+    0.6553,
+    0.6274
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 142,
+   "cards": [
+    "uspstf-hypertension-2021#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-statins-2022#2",
+    "uspstf-aspirin-2022#1",
+    "uspstf-statins-2022#1",
+    "uspstf-child-blood-pressure-2020#1"
+   ],
+   "topics": [
+    "hypertension",
+    "diabetes",
+    "statins",
+    "aspirin",
+    "statins",
+    "child-blood-pressure"
+   ],
+   "meaning": [
+    0.6281,
+    0.6262,
+    0.5906,
+    0.5896,
+    0.5833,
+    0.5215
+   ],
+   "words_rank": [
+    6,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 143,
+   "cards": [
+    "uspstf-hypertension-2021#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-statins-2022#2",
+    "uspstf-aspirin-2022#1",
+    "uspstf-statins-2022#1",
+    "uspstf-child-blood-pressure-2020#1"
+   ],
+   "topics": [
+    "hypertension",
+    "diabetes",
+    "statins",
+    "aspirin",
+    "statins",
+    "child-blood-pressure"
+   ],
+   "meaning": [
+    0.6611,
+    0.6449,
+    0.6046,
+    0.5963,
+    0.5935,
+    0.5801
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 144,
+   "cards": [
+    "uspstf-heart-risk-markers-2018#1",
+    "uspstf-vitamin-d-fractures-2018#3",
+    "uspstf-vitamins-2022#2",
+    "uspstf-vitamin-d-fractures-2018#1",
+    "uspstf-vitamin-d-deficiency-2021#1",
+    "uspstf-vitamin-d-fractures-2018#2"
+   ],
+   "topics": [
+    "heart-risk-markers",
+    "vitamin-d-fractures",
+    "vitamins",
+    "vitamin-d-fractures",
+    "vitamin-d-deficiency",
+    "vitamin-d-fractures"
+   ],
+   "meaning": [
+    0.6413,
+    0.5958,
+    0.5952,
+    0.5851,
+    0.5848,
+    0.578
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 145,
+   "cards": [
+    "cdc-opioids-2022#5",
+    "uspstf-tobacco-adults-2021#3",
+    "uspstf-tobacco-adults-2021#4",
+    "uspstf-tobacco-children-2020#1",
+    "uspstf-tobacco-adults-2021#1",
+    "uspstf-tobacco-adults-2021#2"
+   ],
+   "topics": [
+    "opioid-tapering",
+    "tobacco-adults",
+    "tobacco-adults",
+    "tobacco-children",
+    "tobacco-adults",
+    "tobacco-adults"
+   ],
+   "meaning": [
+    0.5612,
+    0.5221,
+    0.5136,
+    0.4925,
+    0.4915,
+    0.4862
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 146,
+   "cards": [
+    "cdc-hepatitis-b-2023#5",
+    "cdc-hepatitis-c-2020#5",
+    "cdc-hepatitis-b-2023#1",
+    "uspstf-hepatitis-b-2020#1",
+    "cdc-hepatitis-b-2023#4",
+    "cdc-hepatitis-b-2023#3"
+   ],
+   "topics": [
+    "hepatitis-b",
+    "hepatitis-c",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b"
+   ],
+   "meaning": [
+    0.4856,
+    0.4843,
+    0.4558,
+    0.4537,
+    0.4498,
+    0.4441
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    16,
+    21
+   ]
+  },
+  {
+   "id": 147,
+   "cards": [
+    "cdc-hepatitis-c-2020#5",
+    "cdc-hepatitis-b-2023#3",
+    "cdc-hepatitis-b-2023#4",
+    "uspstf-hepatitis-b-2020#1",
+    "cdc-hepatitis-b-2023#5",
+    "cdc-hepatitis-b-2023#1"
+   ],
+   "topics": [
+    "hepatitis-c",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b"
+   ],
+   "meaning": [
+    0.5162,
+    0.5113,
+    0.4981,
+    0.4914,
+    0.4892,
+    0.4799
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    10,
+    6
+   ]
+  },
+  {
+   "id": 148,
+   "cards": [
+    "cdc-hepatitis-b-2023#3",
+    "cdc-hepatitis-b-2023#4",
+    "cdc-hepatitis-c-2020#5",
+    "cdc-hepatitis-b-2023#5",
+    "uspstf-hepatitis-b-2020#1",
+    "cdc-hepatitis-b-2023#1"
+   ],
+   "topics": [
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-c",
+    "hepatitis-b",
+    "hepatitis-b",
+    "hepatitis-b"
+   ],
+   "meaning": [
+    0.4859,
+    0.4716,
+    0.4379,
+    0.4356,
+    0.4317,
+    0.4278
+   ],
+   "words_rank": [
+    12,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 149,
+   "cards": [
+    "uspstf-electrocardiography-2018#2",
+    "uspstf-hypertension-2021#1",
+    "uspstf-electrocardiography-2018#1",
+    "uspstf-diet-high-risk-2020#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-diet-low-risk-2022#1"
+   ],
+   "topics": [
+    "electrocardiography",
+    "hypertension",
+    "electrocardiography",
+    "diet-high-risk",
+    "diabetes",
+    "diet-low-risk"
+   ],
+   "meaning": [
+    0.6733,
+    0.647,
+    0.6434,
+    0.6141,
+    0.6118,
+    0.6036
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 150,
+   "cards": [
+    "uspstf-electrocardiography-2018#2",
+    "uspstf-electrocardiography-2018#1",
+    "uspstf-hypertension-2021#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-diet-high-risk-2020#1",
+    "uspstf-diet-low-risk-2022#1"
+   ],
+   "topics": [
+    "electrocardiography",
+    "electrocardiography",
+    "hypertension",
+    "diabetes",
+    "diet-high-risk",
+    "diet-low-risk"
+   ],
+   "meaning": [
+    0.591,
+    0.5875,
+    0.5639,
+    0.554,
+    0.5285,
+    0.5075
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 151,
+   "cards": [
+    "cdc-sti-2021#8",
+    "uspstf-bacterial-vaginosis-2020#2",
+    "uspstf-hepatitis-b-pregnancy-2019#1",
+    "uspstf-bacterial-vaginosis-2020#1",
+    "cdc-hiv-2006#4",
+    "uspstf-syphilis-pregnancy-2025#1"
+   ],
+   "topics": [
+    "bacterial-vaginosis",
+    "bacterial-vaginosis",
+    "hepatitis-b-pregnancy",
+    "bacterial-vaginosis",
+    "hiv",
+    "syphilis-pregnancy"
+   ],
+   "meaning": [
+    0.5842,
+    0.5755,
+    0.5638,
+    0.5493,
+    0.5209,
+    0.4936
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 152,
+   "cards": [
+    "uspstf-bacterial-vaginosis-2020#2",
+    "cdc-sti-2021#8",
+    "cdc-hiv-2006#4",
+    "uspstf-hepatitis-b-pregnancy-2019#1",
+    "uspstf-bacterial-vaginosis-2020#1",
+    "uspstf-syphilis-pregnancy-2025#1"
+   ],
+   "topics": [
+    "bacterial-vaginosis",
+    "bacterial-vaginosis",
+    "hiv",
+    "hepatitis-b-pregnancy",
+    "bacterial-vaginosis",
+    "syphilis-pregnancy"
+   ],
+   "meaning": [
+    0.6323,
+    0.6079,
+    0.6049,
+    0.5964,
+    0.5921,
+    0.5792
+   ],
+   "words_rank": [
+    21,
+    6,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 153,
+   "cards": [
+    "uspstf-aortic-aneurysm-2019#3",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-lung-cancer-2013#1",
+    "uspstf-lung-cancer-2021#1",
+    "uspstf-aortic-aneurysm-2019#1"
+   ],
+   "topics": [
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "lung-cancer",
+    "lung-cancer",
+    "aortic-aneurysm"
+   ],
+   "meaning": [
+    0.6624,
+    0.6189,
+    0.5909,
+    0.5747,
+    0.5736,
+    0.5604
+   ],
+   "words_rank": [
+    12,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 154,
+   "cards": [
+    "uspstf-aortic-aneurysm-2019#3",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-lung-cancer-2013#1",
+    "uspstf-lung-cancer-2021#1",
+    "uspstf-aortic-aneurysm-2019#1"
+   ],
+   "topics": [
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "lung-cancer",
+    "lung-cancer",
+    "aortic-aneurysm"
+   ],
+   "meaning": [
+    0.6829,
+    0.6179,
+    0.5975,
+    0.5874,
+    0.585,
+    0.5638
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 155,
+   "cards": [
+    "uspstf-aortic-aneurysm-2019#3",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-lung-cancer-2021#1",
+    "uspstf-aortic-aneurysm-2019#1",
+    "uspstf-lung-cancer-2013#1"
+   ],
+   "topics": [
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "aortic-aneurysm",
+    "lung-cancer",
+    "aortic-aneurysm",
+    "lung-cancer"
+   ],
+   "meaning": [
+    0.5869,
+    0.5685,
+    0.5353,
+    0.5302,
+    0.5285,
+    0.5277
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 156,
+   "cards": [
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-breast-cancer-2016#5",
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-breast-cancer-2016#1",
+    "uspstf-breast-cancer-medication-2019#2",
+    "uspstf-breast-cancer-medication-2019#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer-medication",
+    "breast-cancer-medication"
+   ],
+   "meaning": [
+    0.6085,
+    0.5993,
+    0.5973,
+    0.5959,
+    0.5469,
+    0.5391
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    13,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 157,
+   "cards": [
+    "uspstf-breast-cancer-2016#5",
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-breast-cancer-2016#1",
+    "uspstf-breast-cancer-medication-2019#2",
+    "uspstf-breast-cancer-medication-2019#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer-medication",
+    "breast-cancer-medication"
+   ],
+   "meaning": [
+    0.621,
+    0.6149,
+    0.6122,
+    0.612,
+    0.5375,
+    0.5314
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 158,
+   "cards": [
+    "uspstf-breast-cancer-2016#5",
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-breast-cancer-2016#1",
+    "uspstf-breast-cancer-medication-2019#2",
+    "uspstf-breast-cancer-medication-2019#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer-medication",
+    "breast-cancer-medication"
+   ],
+   "meaning": [
+    0.6616,
+    0.6491,
+    0.649,
+    0.626,
+    0.5582,
+    0.5527
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 159,
+   "cards": [
+    "uspstf-breast-cancer-2016#5",
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-breast-cancer-2016#1",
+    "uspstf-breast-cancer-medication-2019#2",
+    "uspstf-breast-cancer-medication-2019#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer",
+    "breast-cancer-medication",
+    "breast-cancer-medication"
+   ],
+   "meaning": [
+    0.673,
+    0.6658,
+    0.6558,
+    0.6408,
+    0.5955,
+    0.5878
+   ],
+   "words_rank": [
+    21,
+    21,
+    11,
+    15,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 160,
+   "cards": [
+    "uspstf-ovarian-cancer-2018#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-pancreatic-cancer-2019#1",
+    "uspstf-celiac-disease-2017#1",
+    "uspstf-aortic-aneurysm-2019#3"
+   ],
+   "topics": [
+    "ovarian-cancer",
+    "thyroid-cancer",
+    "aortic-aneurysm",
+    "pancreatic-cancer",
+    "celiac-disease",
+    "aortic-aneurysm"
+   ],
+   "meaning": [
+    0.6126,
+    0.6066,
+    0.5617,
+    0.5573,
+    0.5328,
+    0.5321
+   ],
+   "words_rank": [
+    14,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 161,
+   "cards": [
+    "uspstf-ovarian-cancer-2018#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "uspstf-aortic-aneurysm-2019#3",
+    "uspstf-pancreatic-cancer-2019#1",
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-celiac-disease-2017#1"
+   ],
+   "topics": [
+    "ovarian-cancer",
+    "thyroid-cancer",
+    "aortic-aneurysm",
+    "pancreatic-cancer",
+    "aortic-aneurysm",
+    "celiac-disease"
+   ],
+   "meaning": [
+    0.6139,
+    0.5606,
+    0.5498,
+    0.5447,
+    0.5356,
+    0.5051
+   ],
+   "words_rank": [
+    20,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 162,
+   "cards": [
+    "uspstf-hiv-2019#1",
+    "cdc-hiv-2006#5",
+    "cdc-hiv-2006#4",
+    "cdc-hiv-2006#2",
+    "cdc-hiv-2006#1",
+    "cdc-hiv-2006#3"
+   ],
+   "topics": [
+    "hiv",
+    "hiv",
+    "hiv",
+    "hiv",
+    "hiv",
+    "hiv"
+   ],
+   "meaning": [
+    0.5973,
+    0.5963,
+    0.5944,
+    0.5827,
+    0.5689,
+    0.51
+   ],
+   "words_rank": [
+    21,
+    13,
+    18,
+    9,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 163,
+   "cards": [
+    "uspstf-chlamydia-gonorrhea-2021#2",
+    "uspstf-chlamydia-gonorrhea-2021#1",
+    "cdc-sti-2021#5",
+    "uspstf-chlamydia-gonorrhea-2021#3",
+    "uspstf-glaucoma-2022#1",
+    "uspstf-newborn-eyes-2019#1"
+   ],
+   "topics": [
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "glaucoma",
+    "newborn-eyes"
+   ],
+   "meaning": [
+    0.6498,
+    0.6495,
+    0.5923,
+    0.5639,
+    0.5298,
+    0.5284
+   ],
+   "words_rank": [
+    9,
+    10,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 164,
+   "cards": [
+    "cdc-sti-2021#5",
+    "uspstf-chlamydia-gonorrhea-2021#2",
+    "uspstf-chlamydia-gonorrhea-2021#1",
+    "uspstf-glaucoma-2022#1",
+    "uspstf-chlamydia-gonorrhea-2021#3",
+    "uspstf-newborn-eyes-2019#1"
+   ],
+   "topics": [
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "glaucoma",
+    "chlamydia-gonorrhea",
+    "newborn-eyes"
+   ],
+   "meaning": [
+    0.7232,
+    0.7002,
+    0.6955,
+    0.6953,
+    0.6124,
+    0.5443
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 165,
+   "cards": [
+    "cdc-sti-2021#5",
+    "uspstf-chlamydia-gonorrhea-2021#2",
+    "uspstf-chlamydia-gonorrhea-2021#1",
+    "uspstf-chlamydia-gonorrhea-2021#3",
+    "uspstf-glaucoma-2022#1",
+    "uspstf-newborn-eyes-2019#1"
+   ],
+   "topics": [
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "chlamydia-gonorrhea",
+    "glaucoma",
+    "newborn-eyes"
+   ],
+   "meaning": [
+    0.6496,
+    0.6018,
+    0.6006,
+    0.5847,
+    0.5697,
+    0.5294
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 166,
+   "cards": [
+    "cdc-opioids-2022#7",
+    "cdc-opioids-2022#5",
+    "uspstf-breast-cancer-medication-2019#1",
+    "uspstf-vitamin-d-fractures-2018#1",
+    "uspstf-child-bmi-2024#1",
+    "uspstf-adult-weight-2018#1"
+   ],
+   "topics": [
+    "opioid-follow-up",
+    "opioid-tapering",
+    "breast-cancer-medication",
+    "vitamin-d-fractures",
+    "child-bmi",
+    "adult-weight"
+   ],
+   "meaning": [
+    0.5295,
+    0.5197,
+    0.4832,
+    0.4694,
+    0.4605,
+    0.4275
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 167,
+   "cards": [
+    "uspstf-hypertension-2021#1",
+    "uspstf-heart-risk-markers-2018#1",
+    "uspstf-peripheral-artery-disease-2018#1",
+    "uspstf-electrocardiography-2018#2",
+    "uspstf-electrocardiography-2018#1",
+    "uspstf-preeclampsia-2023#1"
+   ],
+   "topics": [
+    "hypertension",
+    "heart-risk-markers",
+    "peripheral-artery-disease",
+    "electrocardiography",
+    "electrocardiography",
+    "preeclampsia"
+   ],
+   "meaning": [
+    0.6079,
+    0.601,
+    0.5816,
+    0.5811,
+    0.5797,
+    0.5483
+   ],
+   "words_rank": [
+    21,
+    9,
+    4,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 168,
+   "cards": [
+    "uspstf-osteoporosis-2025#1",
+    "uspstf-vitamin-d-fractures-2018#2",
+    "uspstf-osteoporosis-2025#2",
+    "uspstf-vitamin-d-fractures-2018#3",
+    "uspstf-vitamin-d-fractures-2018#1",
+    "uspstf-hormone-therapy-2022#2"
+   ],
+   "topics": [
+    "osteoporosis",
+    "vitamin-d-fractures",
+    "osteoporosis",
+    "vitamin-d-fractures",
+    "vitamin-d-fractures",
+    "hormone-therapy"
+   ],
+   "meaning": [
+    0.5752,
+    0.5744,
+    0.5617,
+    0.5538,
+    0.5422,
+    0.533
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 169,
+   "cards": [
+    "uspstf-skin-cancer-counseling-2018#2",
+    "uspstf-skin-cancer-counseling-2012#2",
+    "uspstf-skin-cancer-counseling-2018#1",
+    "uspstf-skin-cancer-counseling-2012#1",
+    "uspstf-skin-cancer-counseling-2018#3",
+    "uspstf-child-vision-2017#1"
+   ],
+   "topics": [
+    "skin-cancer-counseling",
+    "skin-cancer-counseling",
+    "skin-cancer-counseling",
+    "skin-cancer-counseling",
+    "skin-cancer-counseling",
+    "child-vision"
+   ],
+   "meaning": [
+    0.5565,
+    0.5355,
+    0.5214,
+    0.5202,
+    0.5061,
+    0.4958
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 170,
+   "cards": [
+    "uspstf-brca-2019#1",
+    "uspstf-iron-pregnancy-2006#1",
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-cervical-cancer-2018#1",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-ovarian-cancer-2018#1"
+   ],
+   "topics": [
+    "brca",
+    "iron-pregnancy",
+    "breast-cancer",
+    "cervical-cancer",
+    "aortic-aneurysm",
+    "ovarian-cancer"
+   ],
+   "meaning": [
+    0.5478,
+    0.5313,
+    0.5165,
+    0.5074,
+    0.489,
+    0.489
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 171,
+   "cards": [
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-cervical-cancer-2018#1",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-ovarian-cancer-2018#1",
+    "uspstf-brca-2019#1",
+    "uspstf-iron-pregnancy-2006#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "cervical-cancer",
+    "aortic-aneurysm",
+    "ovarian-cancer",
+    "brca",
+    "iron-pregnancy"
+   ],
+   "meaning": [
+    0.5305,
+    0.5288,
+    0.5114,
+    0.4963,
+    0.4742,
+    0.4717
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 172,
+   "cards": [
+    "uspstf-breast-cancer-2024#2",
+    "uspstf-aortic-aneurysm-2019#4",
+    "uspstf-cervical-cancer-2018#1",
+    "uspstf-brca-2019#1",
+    "uspstf-ovarian-cancer-2018#1",
+    "uspstf-iron-pregnancy-2006#1"
+   ],
+   "topics": [
+    "breast-cancer",
+    "aortic-aneurysm",
+    "cervical-cancer",
+    "brca",
+    "ovarian-cancer",
+    "iron-pregnancy"
+   ],
+   "meaning": [
+    0.6187,
+    0.61,
+    0.5895,
+    0.5555,
+    0.5461,
+    0.513
+   ],
+   "words_rank": [
+    9,
+    19,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 173,
+   "cards": [
+    "uspstf-child-lipids-2023#1",
+    "uspstf-child-vision-2017#1",
+    "uspstf-speech-delay-2024#1",
+    "uspstf-child-vision-2017#2",
+    "uspstf-dental-caries-2021#3",
+    "uspstf-child-maltreatment-2024#1"
+   ],
+   "topics": [
+    "child-lipids",
+    "child-vision",
+    "speech-delay",
+    "child-vision",
+    "dental-caries",
+    "child-maltreatment"
+   ],
+   "meaning": [
+    0.6242,
+    0.5761,
+    0.572,
+    0.5538,
+    0.5384,
+    0.5354
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 174,
+   "cards": [
+    "uspstf-hearing-older-adults-2021#1",
+    "uspstf-vitamin-d-deficiency-2021#1",
+    "uspstf-thyroid-dysfunction-2015#1",
+    "uspstf-hypertension-2021#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "uspstf-adult-weight-2018#1"
+   ],
+   "topics": [
+    "hearing-older-adults",
+    "vitamin-d-deficiency",
+    "thyroid-dysfunction",
+    "hypertension",
+    "thyroid-cancer",
+    "adult-weight"
+   ],
+   "meaning": [
+    0.5303,
+    0.5157,
+    0.5134,
+    0.5085,
+    0.4955,
+    0.454
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 175,
+   "cards": [
+    "uspstf-hearing-older-adults-2021#1",
+    "uspstf-hypertension-2021#1",
+    "uspstf-thyroid-dysfunction-2015#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "uspstf-vitamin-d-deficiency-2021#1",
+    "uspstf-adult-weight-2018#1"
+   ],
+   "topics": [
+    "hearing-older-adults",
+    "hypertension",
+    "thyroid-dysfunction",
+    "thyroid-cancer",
+    "vitamin-d-deficiency",
+    "adult-weight"
+   ],
+   "meaning": [
+    0.6956,
+    0.6739,
+    0.6273,
+    0.6259,
+    0.6218,
+    0.579
+   ],
+   "words_rank": [
+    21,
+    14,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 176,
+   "cards": [
+    "uspstf-hearing-older-adults-2021#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "uspstf-vitamin-d-deficiency-2021#1",
+    "uspstf-thyroid-dysfunction-2015#1",
+    "uspstf-hypertension-2021#1",
+    "uspstf-adult-weight-2018#1"
+   ],
+   "topics": [
+    "hearing-older-adults",
+    "thyroid-cancer",
+    "vitamin-d-deficiency",
+    "thyroid-dysfunction",
+    "hypertension",
+    "adult-weight"
+   ],
+   "meaning": [
+    0.5779,
+    0.5721,
+    0.5698,
+    0.5648,
+    0.5312,
+    0.4662
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 177,
+   "cards": [
+    "uspstf-testicular-cancer-2011#1",
+    "uspstf-prostate-cancer-2018#1",
+    "uspstf-child-lipids-2023#1",
+    "uspstf-breast-cancer-2016#2",
+    "uspstf-prostate-cancer-2018#2",
+    "uspstf-cervical-cancer-2018#2"
+   ],
+   "topics": [
+    "testicular-cancer",
+    "prostate-cancer",
+    "child-lipids",
+    "breast-cancer",
+    "prostate-cancer",
+    "cervical-cancer"
+   ],
+   "meaning": [
+    0.6432,
+    0.5956,
+    0.5813,
+    0.5777,
+    0.5643,
+    0.5618
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 178,
+   "cards": [
+    "cdc-opioids-2022#4",
+    "cdc-opioids-2022#3",
+    "cdc-opioids-2022#7",
+    "cdc-opioids-2022#2",
+    "cdc-opioids-2022#6",
+    "cdc-opioids-2022#11"
+   ],
+   "topics": [
+    "opioid-dosage",
+    "opioid-formulation",
+    "opioid-follow-up",
+    "initiating-opioids-chronic-pain",
+    "opioid-duration",
+    "opioid-benzodiazepines"
+   ],
+   "meaning": [
+    0.6185,
+    0.6155,
+    0.6139,
+    0.6107,
+    0.6088,
+    0.6021
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 179,
+   "cards": [
+    "uspstf-peripheral-artery-disease-2018#1",
+    "uspstf-diabetes-2021#1",
+    "cdc-hepatitis-c-2020#4",
+    "uspstf-diabetes-2015#1",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1"
+   ],
+   "topics": [
+    "peripheral-artery-disease",
+    "diabetes",
+    "hepatitis-c",
+    "diabetes",
+    "gestational-diabetes",
+    "child-diabetes"
+   ],
+   "meaning": [
+    0.5926,
+    0.5201,
+    0.5194,
+    0.5117,
+    0.498,
+    0.4956
+   ],
+   "words_rank": [
+    14,
+    21,
+    21,
+    21,
+    15,
+    21
+   ]
+  },
+  {
+   "id": 180,
+   "cards": [
+    "uspstf-peripheral-artery-disease-2018#1",
+    "cdc-hepatitis-c-2020#4",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-diabetes-2021#1",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-diabetes-2015#1"
+   ],
+   "topics": [
+    "peripheral-artery-disease",
+    "hepatitis-c",
+    "child-diabetes",
+    "diabetes",
+    "gestational-diabetes",
+    "diabetes"
+   ],
+   "meaning": [
+    0.5018,
+    0.4996,
+    0.4988,
+    0.4949,
+    0.4774,
+    0.4515
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 181,
+   "cards": [
+    "cdc-hepatitis-c-2020#4",
+    "uspstf-diabetes-2021#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-peripheral-artery-disease-2018#1",
+    "uspstf-gestational-diabetes-2021#1",
+    "uspstf-child-diabetes-2022#1"
+   ],
+   "topics": [
+    "hepatitis-c",
+    "diabetes",
+    "diabetes",
+    "peripheral-artery-disease",
+    "gestational-diabetes",
+    "child-diabetes"
+   ],
+   "meaning": [
+    0.5686,
+    0.5521,
+    0.534,
+    0.5332,
+    0.5327,
+    0.5219
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    15,
+    21
+   ]
+  },
+  {
+   "id": 182,
+   "cards": [
+    "uspstf-diabetes-2021#1",
+    "uspstf-diabetes-2015#1",
+    "cdc-hepatitis-c-2020#4",
+    "uspstf-peripheral-artery-disease-2018#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#1"
+   ],
+   "topics": [
+    "diabetes",
+    "diabetes",
+    "hepatitis-c",
+    "peripheral-artery-disease",
+    "child-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.555,
+    0.5478,
+    0.5452,
+    0.525,
+    0.5083,
+    0.4674
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 183,
+   "cards": [
+    "cdc-hepatitis-c-2020#4",
+    "uspstf-diabetes-2015#1",
+    "uspstf-diabetes-2021#1",
+    "uspstf-peripheral-artery-disease-2018#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-gestational-diabetes-2021#1"
+   ],
+   "topics": [
+    "hepatitis-c",
+    "diabetes",
+    "diabetes",
+    "peripheral-artery-disease",
+    "child-diabetes",
+    "gestational-diabetes"
+   ],
+   "meaning": [
+    0.4967,
+    0.4772,
+    0.464,
+    0.4585,
+    0.4311,
+    0.4154
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 184,
+   "cards": [
+    "uspstf-child-lipids-2023#1",
+    "uspstf-rh-incompatibility-2004#1",
+    "uspstf-bacteriuria-2008#1",
+    "uspstf-rh-incompatibility-2004#2",
+    "cdc-hiv-2006#5",
+    "uspstf-newborn-eyes-2019#1"
+   ],
+   "topics": [
+    "child-lipids",
+    "rh-incompatibility",
+    "bacteriuria",
+    "rh-incompatibility",
+    "hiv",
+    "newborn-eyes"
+   ],
+   "meaning": [
+    0.6301,
+    0.6281,
+    0.5923,
+    0.5759,
+    0.5729,
+    0.5397
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 185,
+   "cards": [
+    "uspstf-brca-2019#1",
+    "cdc-sti-2021#3",
+    "uspstf-brca-2019#2",
+    "uspstf-colorectal-cancer-2021#1",
+    "uspstf-colorectal-cancer-2021#2",
+    "uspstf-colorectal-cancer-2016#2"
+   ],
+   "topics": [
+    "brca",
+    "chlamydia-gonorrhea",
+    "brca",
+    "colorectal-cancer",
+    "colorectal-cancer",
+    "colorectal-cancer"
+   ],
+   "meaning": [
+    0.5815,
+    0.5781,
+    0.5755,
+    0.5035,
+    0.5011,
+    0.4889
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    15,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 186,
+   "cards": [
+    "uspstf-cervical-cancer-2018#1",
+    "uspstf-genital-herpes-2023#1",
+    "cdc-sti-2021#5",
+    "uspstf-hepatitis-c-2020#1",
+    "cdc-sti-2021#1",
+    "cdc-sti-2021#9"
+   ],
+   "topics": [
+    "cervical-cancer",
+    "genital-herpes",
+    "chlamydia-gonorrhea",
+    "hepatitis-c",
+    "chlamydia-gonorrhea",
+    "genital-herpes"
+   ],
+   "meaning": [
+    0.552,
+    0.5317,
+    0.5252,
+    0.521,
+    0.5016,
+    0.5015
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 187,
+   "cards": [
+    "uspstf-aspirin-2016#1",
+    "uspstf-aspirin-2022#1",
+    "uspstf-child-diabetes-2022#1",
+    "uspstf-aspirin-2022#2",
+    "uspstf-diabetes-2021#1",
+    "uspstf-diabetes-2015#1"
+   ],
+   "topics": [
+    "aspirin",
+    "aspirin",
+    "child-diabetes",
+    "aspirin",
+    "diabetes",
+    "diabetes"
+   ],
+   "meaning": [
+    0.5747,
+    0.5746,
+    0.5545,
+    0.547,
+    0.4847,
+    0.4727
+   ],
+   "words_rank": [
+    11,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 188,
+   "cards": [
+    "cdc-sti-2021#2",
+    "uspstf-bladder-cancer-2011#1",
+    "uspstf-bladder-cancer-2004#1",
+    "uspstf-bacteriuria-2008#1",
+    "uspstf-bacteriuria-2019#1",
+    "uspstf-bacteriuria-2019#2"
+   ],
+   "topics": [
+    "chlamydia-gonorrhea",
+    "bladder-cancer",
+    "bladder-cancer",
+    "bacteriuria",
+    "bacteriuria",
+    "bacteriuria"
+   ],
+   "meaning": [
+    0.545,
+    0.5004,
+    0.4908,
+    0.4874,
+    0.4717,
+    0.4633
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 189,
+   "cards": [
+    "uspstf-statins-2022#3",
+    "uspstf-statins-2022#2",
+    "uspstf-statins-2022#1",
+    "uspstf-vitamins-2022#2",
+    "uspstf-vitamins-2022#3",
+    "uspstf-vitamins-2022#1"
+   ],
+   "topics": [
+    "statins",
+    "statins",
+    "statins",
+    "vitamins",
+    "vitamins",
+    "vitamins"
+   ],
+   "meaning": [
+    0.4949,
+    0.4827,
+    0.4808,
+    0.4762,
+    0.4702,
+    0.4672
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 190,
+   "cards": [
+    "uspstf-aspirin-2022#1",
+    "uspstf-aspirin-2022#2",
+    "uspstf-aspirin-2016#1",
+    "uspstf-aspirin-2016#2",
+    "uspstf-aspirin-preeclampsia-2021#1",
+    "uspstf-atrial-fibrillation-2022#1"
+   ],
+   "topics": [
+    "aspirin",
+    "aspirin",
+    "aspirin",
+    "aspirin",
+    "aspirin-preeclampsia",
+    "atrial-fibrillation"
+   ],
+   "meaning": [
+    0.5497,
+    0.5445,
+    0.5431,
+    0.5383,
+    0.5109,
+    0.4986
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 191,
+   "cards": [
+    "cdc-opioids-2022#11",
+    "uspstf-depression-adults-2023#1",
+    "uspstf-depression-children-2022#1",
+    "uspstf-depression-children-2022#2",
+    "uspstf-alcohol-2018#2",
+    "uspstf-anxiety-children-2022#1"
+   ],
+   "topics": [
+    "opioid-benzodiazepines",
+    "depression-adults",
+    "depression-children",
+    "depression-children",
+    "alcohol",
+    "anxiety-children"
+   ],
+   "meaning": [
+    0.5399,
+    0.4723,
+    0.4638,
+    0.4552,
+    0.4517,
+    0.414
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 192,
+   "cards": [
+    "cdc-hepatitis-b-2023#1",
+    "uspstf-thyroid-cancer-2017#1",
+    "cdc-hepatitis-c-2020#1",
+    "uspstf-hepatitis-c-2013#1",
+    "cdc-hepatitis-c-2020#5",
+    "uspstf-pancreatic-cancer-2019#1"
+   ],
+   "topics": [
+    "hepatitis-b",
+    "thyroid-cancer",
+    "hepatitis-c",
+    "hepatitis-c",
+    "hepatitis-c",
+    "pancreatic-cancer"
+   ],
+   "meaning": [
+    0.4595,
+    0.4386,
+    0.4296,
+    0.4181,
+    0.4095,
+    0.4057
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 193,
+   "cards": [
+    "uspstf-genital-herpes-2023#1",
+    "cdc-sti-2021#11",
+    "cdc-opioids-2022#11",
+    "uspstf-sti-counseling-2020#1",
+    "cdc-sti-2021#4",
+    "cdc-sti-2021#3"
+   ],
+   "topics": [
+    "genital-herpes",
+    "hepatitis-b",
+    "opioid-benzodiazepines",
+    "sti-counseling",
+    "pharyngeal-chlamydia-testing",
+    "chlamydia-gonorrhea"
+   ],
+   "meaning": [
+    0.6732,
+    0.6683,
+    0.6306,
+    0.6115,
+    0.5894,
+    0.589
+   ],
+   "words_rank": [
+    21,
+    5,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 194,
+   "cards": [
+    "uspstf-genital-herpes-2023#1",
+    "cdc-sti-2021#11",
+    "cdc-sti-2021#3",
+    "cdc-sti-2021#4",
+    "uspstf-sti-counseling-2020#1",
+    "cdc-opioids-2022#11"
+   ],
+   "topics": [
+    "genital-herpes",
+    "hepatitis-b",
+    "chlamydia-gonorrhea",
+    "pharyngeal-chlamydia-testing",
+    "sti-counseling",
+    "opioid-benzodiazepines"
+   ],
+   "meaning": [
+    0.6487,
+    0.6369,
+    0.6126,
+    0.5984,
+    0.5828,
+    0.5643
+   ],
+   "words_rank": [
+    21,
+    21,
+    9,
+    4,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 195,
+   "cards": [
+    "uspstf-newborn-eyes-2019#1",
+    "uspstf-child-maltreatment-2024#1",
+    "uspstf-breastfeeding-2025#1",
+    "uspstf-sleep-apnea-2022#1",
+    "uspstf-child-vision-2017#1",
+    "uspstf-child-vision-2017#2"
+   ],
+   "topics": [
+    "newborn-eyes",
+    "child-maltreatment",
+    "breastfeeding",
+    "sleep-apnea",
+    "child-vision",
+    "child-vision"
+   ],
+   "meaning": [
+    0.5414,
+    0.5206,
+    0.4951,
+    0.4524,
+    0.4351,
+    0.4293
+   ],
+   "words_rank": [
+    21,
+    21,
+    2,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 196,
+   "cards": [
+    "cdc-opioids-2022#3",
+    "cdc-opioids-2022#11",
+    "cdc-opioids-2022#2",
+    "cdc-opioids-2022#10",
+    "cdc-opioids-2022#9",
+    "cdc-opioids-2022#1"
+   ],
+   "topics": [
+    "opioid-formulation",
+    "opioid-benzodiazepines",
+    "initiating-opioids-chronic-pain",
+    "opioid-toxicology-testing",
+    "opioid-pdmp",
+    "initiating-opioids-acute-pain"
+   ],
+   "meaning": [
+    0.5295,
+    0.5253,
+    0.512,
+    0.5054,
+    0.4987,
+    0.4867
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 197,
+   "cards": [
+    "cdc-opioids-2022#10",
+    "cdc-opioids-2022#3",
+    "cdc-opioids-2022#11",
+    "cdc-opioids-2022#2",
+    "cdc-opioids-2022#1",
+    "cdc-opioids-2022#9"
+   ],
+   "topics": [
+    "opioid-toxicology-testing",
+    "opioid-formulation",
+    "opioid-benzodiazepines",
+    "initiating-opioids-chronic-pain",
+    "initiating-opioids-acute-pain",
+    "opioid-pdmp"
+   ],
+   "meaning": [
+    0.5707,
+    0.5647,
+    0.5645,
+    0.5545,
+    0.5458,
+    0.54
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 198,
+   "cards": [
+    "uspstf-bladder-cancer-2011#1",
+    "uspstf-bladder-cancer-2004#1",
+    "uspstf-bacteriuria-2019#2",
+    "uspstf-prostate-cancer-2018#1",
+    "uspstf-colorectal-cancer-2021#1",
+    "uspstf-prostate-cancer-2018#2"
+   ],
+   "topics": [
+    "bladder-cancer",
+    "bladder-cancer",
+    "bacteriuria",
+    "prostate-cancer",
+    "colorectal-cancer",
+    "prostate-cancer"
+   ],
+   "meaning": [
+    0.5813,
+    0.5642,
+    0.5412,
+    0.5296,
+    0.5267,
+    0.5097
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 199,
+   "cards": [
+    "uspstf-lung-cancer-2013#1",
+    "uspstf-lung-cancer-2021#1",
+    "uspstf-copd-2022#1",
+    "cdc-opioids-2022#9",
+    "cdc-opioids-2022#3",
+    "uspstf-anxiety-adults-2023#1"
+   ],
+   "topics": [
+    "lung-cancer",
+    "lung-cancer",
+    "copd",
+    "opioid-pdmp",
+    "opioid-formulation",
+    "anxiety-adults"
+   ],
+   "meaning": [
+    0.6594,
+    0.6544,
+    0.5764,
+    0.5453,
+    0.5439,
+    0.5367
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  {
+   "id": 200,
+   "cards": [
+    "uspstf-aortic-aneurysm-2019#2",
+    "uspstf-child-lipids-2023#1",
+    "uspstf-diabetes-2015#1",
+    "uspstf-scoliosis-2018#1",
+    "uspstf-adult-weight-2018#1",
+    "uspstf-child-bmi-2024#1"
+   ],
+   "topics": [
+    "aortic-aneurysm",
+    "child-lipids",
+    "diabetes",
+    "scoliosis",
+    "adult-weight",
+    "child-bmi"
+   ],
+   "meaning": [
+    0.5417,
+    0.5407,
+    0.534,
+    0.5126,
+    0.4819,
+    0.4499
+   ],
+   "words_rank": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ]
+  }
+ ],
  "rows": [
   {"id": 1, "cards": ["uspstf-child-bmi-2024#1", "uspstf-adult-weight-2018#1", "uspstf-child-lipids-2023#1", "uspstf-diabetes-2015#1", "uspstf-aortic-aneurysm-2019#2", "uspstf-scoliosis-2018#1"], "topics": ["child-bmi", "adult-weight", "child-lipids", "diabetes", "aortic-aneurysm", "scoliosis"], "meaning": [0.7468, 0.6631, 0.6239, 0.616, 0.6118, 0.6097], "words_rank": [1, 2, 21, 14, 17, 13]},
   {"id": 2, "cards": ["uspstf-child-maltreatment-2024#1", "uspstf-ipv-2025#2", "uspstf-child-drug-use-2020#1", "uspstf-oral-health-adults-2023#2", "uspstf-oral-health-children-2023#2", "uspstf-dental-caries-2021#3"], "topics": ["child-maltreatment", "ipv", "child-drug-use", "oral-health-adults", "oral-health-children", "dental-caries"], "meaning": [0.6932, 0.6211, 0.6068, 0.6061, 0.6053, 0.602], "words_rank": [1, 3, 21, 21, 21, 21]},

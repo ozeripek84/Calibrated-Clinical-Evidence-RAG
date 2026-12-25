@@ -17,24 +17,25 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from calibrated_clinical_evidence_rag.answer import Reply
-from calibrated_clinical_evidence_rag.index import DEPTH, Hit
+from calibrated_clinical_evidence_rag.index import DEPTH
 
 SILENT = 1.01  # a threshold that no answer reaches
 DELTA = 0.1  # the certified rule may fail once in ten calibrations
 LEVELS = (0.2, 0.4, 0.6, 0.8, 1.0)  # shares of the answers that the certified rule tries
 
 
-def search_signals(hits: list[Hit], chosen: tuple[str, ...]) -> list[float]:
-    """Similarity of the chosen card, its lead over other topics, whether both searches put it on
-    top, and the share of the shown cards that speak about the same topic."""
-    mine = [h for h in hits if h.card.id in chosen]
+def search_signals(found: dict, chosen: tuple[str, ...]) -> list[float]:
+    """Similarity of the chosen card, its lead over other topics, whether the search by words has
+    it on top too, and the share of the cards that speak about the same topic."""
+    mine = [i for i, card in enumerate(found["cards"]) if card in chosen]
     if not mine:
         return [0.0, 0.0, 0.0, 0.0]
-    best = max(mine, key=lambda h: h.meaning)
-    others = [h.meaning for h in hits if h.card.topic != best.card.topic]
-    agreement = 1 - (best.meaning_rank + best.words_rank - 2) / (2 * DEPTH)
-    same = sum(h.card.topic == best.card.topic for h in hits) / len(hits)
-    return [best.meaning, best.meaning - max(others, default=0.0), agreement, same]
+    best = max(mine, key=lambda i: found["meaning"][i])
+    topic, similarity = found["topics"][best], found["meaning"][best]
+    others = [m for m, t in zip(found["meaning"], found["topics"], strict=True) if t != topic]
+    by_words = max(0.0, 1 - (found["words_rank"][best] - 1) / DEPTH)
+    same = found["topics"].count(topic) / len(found["topics"])
+    return [similarity, similarity - max(others, default=0.0), by_words, same]
 
 
 def repeated(first: Reply, again: list[Reply]) -> float:
