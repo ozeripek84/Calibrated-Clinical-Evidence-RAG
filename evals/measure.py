@@ -222,14 +222,14 @@ def abstention(runs: dict, name: str) -> list[dict]:
     return out
 
 
-def resplit(rows: list[dict], name: str) -> list[dict]:
+def resplit(rows: list[dict], name: str, splits: int) -> list[dict]:
     """Does the promise hold in general, or was this one split lucky? Calibration and test part are
     mixed and split again, topic by topic, many times. Used to judge the rules, not to choose."""
     draw = np.random.default_rng(11)
     groups = sorted({r["group"] for r in rows})
     numbers = sorted({r["run"] for r in rows})
     counts = {(rule, t): [0, 0, 0, 0.0] for rule in RULES for t in TARGETS}
-    for _ in range(SPLITS):
+    for _ in range(splits):
         first = set(draw.permutation(groups)[: len(groups) // 2])
         one_run = numbers[draw.integers(len(numbers))]
         mine = [r for r in rows if r["run"] == one_run]
@@ -297,7 +297,7 @@ def paired(rows: list[dict], right, after: dict, best: str) -> dict:
     return out
 
 
-def measure(rows: list[dict], names: list[str]) -> dict:
+def measure(rows: list[dict], names: list[str], splits: int = SPLITS) -> dict:
     """Everything that both question sets have in common."""
     runs = {}
     for number in sorted({r["run"] for r in rows}):
@@ -320,7 +320,7 @@ def measure(rows: list[dict], names: list[str]) -> dict:
             "after": {n: sure(after[n], right) for n in names},
         },
         "abstention": abstention(runs, best),
-        "new splits": resplit([r for r in rows if r["part"] != "development"], best),
+        "new splits": resplit([r for r in rows if r["part"] != "development"], best, splits),
         "best against the others": paired(answered, right, after, best),
         "shuffled confidence": {
             "aurc": round(c.aurc(after[best], right), 4),

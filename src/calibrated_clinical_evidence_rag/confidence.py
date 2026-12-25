@@ -51,7 +51,7 @@ class Platt:
     """Temperature scaling with a shift: two numbers, so little data is enough."""
 
     def fit(self, raw, right) -> "Platt":
-        self.model = LogisticRegression(C=100).fit(logit(raw).reshape(-1, 1), right)
+        self.model = LogisticRegression(alpha=0.01).fit(logit(raw).reshape(-1, 1), right)
         return self
 
     def predict(self, raw) -> np.ndarray:
