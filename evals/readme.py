@@ -172,7 +172,7 @@ def headline(m: dict) -> str:
     error = g["shuffled confidence"]["error without any rule"]
     now = (
         f"it is right {percent(after['right'])} of the time ({after['answers']} of the "
-        f"{after['of']} test answers)"
+        f"{after['of']} test answers in three runs)"
         if after["answers"]
         else "is something it never says: no test answer is that sure"
     )

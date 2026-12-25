@@ -26,7 +26,7 @@ flowchart LR
 ## Results
 
 <!-- headline -->
-**When the model itself says 90% or more, it is right 77% of the time. When the calibrated confidence says 90% or more, it is right 98% of the time (63 of the 201 test answers).** Without a rule for silence, 27% of the answers are wrong. With the rule, 37% of the test questions get an answer, 5% of these answers are wrong (95% interval 1% to 12%), and 2% of all questions asked get a wrong answer; the target was 5%.
+**When the model itself says 90% or more, it is right 77% of the time. When the calibrated confidence says 90% or more, it is right 98% of the time (63 of the 201 test answers in three runs).** Without a rule for silence, 27% of the answers are wrong. With the rule, 37% of the test questions get an answer, 5% of these answers are wrong (95% interval 1% to 12%), and 2% of all questions asked get a wrong answer; the target was 5%.
 <!-- /headline -->
 
 Measured with `qwen3.5:4b`, a small open model, on 83 test questions in three runs. AURC, in the tables below, is the
@@ -144,7 +144,7 @@ recommendation:
 <!-- /wording -->
 
 The most common mistake is the one that matters most here: missing evidence becomes advice, or "an individual
-decision". The reader never sees these sentences.
+decision". When the list notices it, the reader gets the guideline's own words instead.
 
 The word list that decides this was compared with 120 sentences read by Claude, the AI assistant that built this
 repository, before looking at the verdict of the list. The first 60 showed a hole: "the evidence is insufficient, so it
