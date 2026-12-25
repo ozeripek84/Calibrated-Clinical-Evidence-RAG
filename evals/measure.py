@@ -17,7 +17,7 @@ import run
 from calibrated_clinical_evidence_rag import confidence as c
 from calibrated_clinical_evidence_rag import grades
 
-MODEL = "qwen3.5_4b"
+MODEL = "qwen3.5:4b"  # the README is about this one
 TARGETS = (0.05, 0.1, 0.2)
 RULES = ("simple", "conformal", "certified")
 SHIPPED = ("conformal", 0.05)  # the rule that `cce ask` uses
@@ -77,19 +77,6 @@ def abstract_rows(answers: dict) -> list[dict]:
     ]
 
 
-# name: (the number before calibration, what the calibrator reads, the calibrator)
-SIGNALS = {
-    "said": (lambda r: r["said"], lambda r: r["said"], c.Platt),
-    "search": (lambda r: r["search"][0], lambda r: r["search"], c.Several),
-    "repeated": (lambda r: r["repeated"], lambda r: r["repeated"], c.Platt),
-    "all together": (
-        None,
-        lambda r: [c.logit(r["said"]).item(), c.logit(r["repeated"]).item(), *r["search"]],
-        c.Several,
-    ),
-}
-
-
 class Part:
     """The answers of one part in one run. Silent rows count only in `asked`."""
 
@@ -100,15 +87,15 @@ class Part:
         self.groups = [r["group"] for r in self.rows]
 
     def raw(self, name: str) -> list[float]:
-        return [SIGNALS[name][0](r) for r in self.rows]
+        return [c.SIGNALS[name][0](r) for r in self.rows]
 
     def read(self, name: str) -> list:
-        return [SIGNALS[name][1](r) for r in self.rows]
+        return [c.SIGNALS[name][1](r) for r in self.rows]
 
 
 def fit(name: str, part: Part, make=None):
     """The calibrator, and its probabilities for the calibration answers it did not learn from."""
-    make = make or SIGNALS[name][2]
+    make = make or c.SIGNALS[name][2]
     held_out = c.out_of_fold(make, part.read(name), part.right, part.groups)
     return make().fit(part.read(name), part.right), held_out
 
@@ -156,9 +143,9 @@ def calibration(runs: dict, names: list[str]) -> tuple[dict, dict]:
             pooled.append(p)
             held_out.append(c.brier(out, cal.right))
             platt.append(quality(p, test.right))
-            if SIGNALS[name][0]:
+            if c.SIGNALS[name][0]:
                 before.append(quality(test.raw(name), test.right))
-            if SIGNALS[name][2] is c.Platt:
+            if c.SIGNALS[name][2] is c.Platt:
                 other, _ = fit(name, cal, c.Isotonic)
                 isotonic.append(quality(other.predict(test.read(name)), test.right))
         table[name] = {
@@ -266,7 +253,7 @@ def curves(after: dict, runs: dict, names: list[str]) -> dict:
     raw = {
         name: np.concatenate([test.raw(name) for _, test in runs.values()])
         for name in names
-        if SIGNALS[name][0]
+        if c.SIGNALS[name][0]
     }
     rounded = lambda points: [[round(x, 4), round(y, 4)] for x, y in points]  # noqa: E731
     return {
@@ -311,7 +298,9 @@ def measure(rows: list[dict], names: list[str], splits: int = SPLITS) -> dict:
     answered = [r for _, test in runs.values() for r in test.rows]
     mixed = np.random.default_rng(5)
     shuffled = [c.aurc(mixed.permutation(after[best]), right) for _ in range(200)]
-    raw = {n: np.concatenate([t.raw(n) for _, t in runs.values()]) for n in names if SIGNALS[n][0]}
+    raw = {
+        n: np.concatenate([t.raw(n) for _, t in runs.values()]) for n in names if c.SIGNALS[n][0]
+    }
     return {
         "calibration": table,
         "best on the calibration part": best,
@@ -356,6 +345,23 @@ def wording(answers: dict) -> dict:
     return found
 
 
+def ship(rows: list[dict], name: str, model: str) -> None:
+    """What `cce ask` needs to know: the calibration answers of all runs, and the threshold."""
+    cal = Part([r for r in rows if r["part"] == "calibration"])
+    _, held_out = fit(name, cal)
+    entry = {
+        "signal": name,
+        "rule": SHIPPED[0],
+        "target": SHIPPED[1],
+        "threshold": c.threshold(SHIPPED[0], held_out, cal.right, SHIPPED[1], cal.asked),
+        "read": [np.round(x, 4).tolist() for x in cal.read(name)],
+        "right": cal.right.tolist(),
+    }
+    known = json.loads(c.SHIPPED.read_text()) if c.SHIPPED.exists() else {}
+    lines = [f" {json.dumps(m)}: {json.dumps(e)}" for m, e in (known | {model: entry}).items()]
+    c.SHIPPED.write_text("{\n" + ",\n".join(lines) + "\n}\n")
+
+
 def shipped_rule(rows: list[dict], name: str) -> dict:
     """The rule that `cce ask` uses, fitted per run, on the test part and on the control."""
     normal = [r for r in rows if r["condition"] == "normal"]
@@ -384,11 +390,11 @@ def shipped_rule(rows: list[dict], name: str) -> dict:
     }
 
 
-def everything() -> dict:
-    answers = run.load(f"guidelines-{MODEL}")
+def everything(model: str) -> dict:
+    answers = run.load(f"guidelines-{run.file_name(model)}")
     rows = guideline_rows(answers)
     result = {"model": answers["model"], "machine": answers["machine"]}
-    result["guidelines"] = measure(rows, list(SIGNALS))
+    result["guidelines"] = measure(rows, list(c.SIGNALS))
     best = result["guidelines"]["best on the calibration part"]
     result["guidelines"]["shipped rule"] = shipped_rule(
         [r | {"condition": "normal"} for r in rows]
@@ -398,8 +404,9 @@ def everything() -> dict:
         best,
     )
     result["guidelines"]["wording"] = wording(answers)
+    ship(rows, best, model)
     result["abstracts"] = measure(
-        abstract_rows(run.load(f"abstracts-{MODEL}")), ["said", "repeated"]
+        abstract_rows(run.load(f"abstracts-{run.file_name(model)}")), ["said", "repeated"]
     )
     return result
 
@@ -409,13 +416,15 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--model", default=MODEL)
     args = parser.parse_args()
-    result = json.loads(json.dumps(everything()))
+    name = "measured" if args.model == MODEL else f"measured-{run.file_name(args.model)}"
+    result = json.loads(json.dumps(everything(args.model)))
     if args.check:
-        if not close(result, run.load("measured")):
-            raise SystemExit("evals/results/measured.json is not what the saved answers give")
-        return print("measured.json matches the saved answers")
-    return run.save("measured", result)
+        if not close(result, run.load(name)):
+            raise SystemExit(f"evals/results/{name}.json is not what the saved answers give")
+        return print(f"{name}.json matches the saved answers")
+    return run.save(name, result)
 
 
 def close(a, b) -> bool:

@@ -32,6 +32,10 @@ def questions(part: str | None = None) -> list[dict]:
     return [q for q in json.loads(QUESTIONS.read_text()) if part in (None, q["part"])]
 
 
+def file_name(model: str) -> str:
+    return model.replace("/", "_").replace(":", "_")
+
+
 def load(name: str) -> dict:
     return json.loads((RESULTS / f"{name}.json").read_text())
 
@@ -168,8 +172,7 @@ def main() -> None:
     jobs = plan(args.what, args.part, args.runs)
     calls = len(jobs) * (1 if args.once else 1 + answer.SAMPLES)
     llm.confirm(args.yes, calls, calls * 1200, calls * 60)
-    model = config.LLM_MODEL.replace("/", "_").replace(":", "_")
-    name = f"{args.what}-{model}" + (f"-{args.part}" if args.part else "")
+    name = f"{args.what}-{file_name(config.LLM_MODEL)}" + (f"-{args.part}" if args.part else "")
     share = tuple(int(n) for n in args.share.split("/"))
     rows = run_all(jobs, RUNS / f"{name}.jsonl", share, not args.once)
     if len(rows) < len(jobs):

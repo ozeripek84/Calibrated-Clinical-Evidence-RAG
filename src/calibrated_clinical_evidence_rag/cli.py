@@ -2,7 +2,7 @@
 
 import argparse
 
-from calibrated_clinical_evidence_rag import answer, guidelines
+from calibrated_clinical_evidence_rag import answer, config, guidelines
 
 
 def setup(args: argparse.Namespace) -> None:
@@ -14,12 +14,27 @@ def setup(args: argparse.Namespace) -> None:
 
 
 def ask(args: argparse.Namespace) -> None:
-    from calibrated_clinical_evidence_rag.index import index
+    from calibrated_clinical_evidence_rag import confidence
+    from calibrated_clinical_evidence_rag.index import index, record
 
     hits = index().search(args.question)
     cards = [hit.card for hit in hits]
     reply = answer.ask(args.question, cards)
-    print(answer.write(reply, cards))
+    closest = "\n".join(f"  {answer.cite(card)}" for card in cards[:3])
+    print("Not medical advice.\n")
+    if not reply.cards:
+        return print(f"No answer: nothing in these guidelines is about that. Closest:\n{closest}")
+    try:
+        shipped = confidence.Shipped(config.LLM_MODEL)
+    except LookupError as e:
+        return print(f"{answer.write(reply, cards)}\n\nConfidence: unknown. {e}")
+    again = answer.ask_again(args.question, cards, seed=0)
+    signals = confidence.search_signals(record(hits), reply.cards)
+    p = shipped(reply.said, signals, confidence.repeated(reply, again))
+    if p < shipped.threshold:
+        need = f"{shipped.threshold:.0%} is needed" if shipped.threshold <= 1 else "never enough"
+        return print(f"No answer: {p:.0%} sure, {need}. Closest:\n{closest}")
+    return print(f"{answer.write(reply, cards)}\n\nConfidence: {p:.0%}")
 
 
 def main() -> None:

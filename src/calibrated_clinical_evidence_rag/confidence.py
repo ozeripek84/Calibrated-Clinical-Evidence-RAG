@@ -9,6 +9,9 @@ A calibrator turns a raw signal into a probability; it learns from questions wit
 threshold on that probability decides whether the answer is given at all.
 """
 
+import json
+from pathlib import Path
+
 import numpy as np
 from scipy.stats import beta
 from sklearn.isotonic import IsotonicRegression
@@ -19,6 +22,7 @@ from sklearn.preprocessing import StandardScaler
 from calibrated_clinical_evidence_rag.answer import Reply
 from calibrated_clinical_evidence_rag.index import DEPTH
 
+SHIPPED = Path(__file__).with_name("calibration.json")  # written by evals/measure.py
 SILENT = 1.01  # a threshold that no answer reaches
 DELTA = 0.1  # the certified rule may fail once in ten calibrations
 LEVELS = (0.2, 0.4, 0.6, 0.8, 1.0)  # shares of the answers that the certified rule tries
@@ -79,6 +83,36 @@ class Several:
 
     def predict(self, raw) -> np.ndarray:
         return self.model.predict_proba(raw)[:, 1]
+
+
+# name: (the number before calibration, what the calibrator reads, the calibrator)
+SIGNALS = {
+    "said": (lambda r: r["said"], lambda r: r["said"], Platt),
+    "search": (lambda r: r["search"][0], lambda r: r["search"], Several),
+    "repeated": (lambda r: r["repeated"], lambda r: r["repeated"], Platt),
+    "all together": (
+        None,
+        lambda r: [logit(r["said"]).item(), logit(r["repeated"]).item(), *r["search"]],
+        Several,
+    ),
+}
+
+
+class Shipped:
+    """The calibrated confidence and the rule of `cce ask`, for a model that was measured."""
+
+    def __init__(self, model: str) -> None:
+        known = json.loads(SHIPPED.read_text())
+        if model not in known:
+            raise LookupError(f"{model} was not measured, so its confidence is not calibrated.")
+        entry = known[model]
+        _, self.read, make = SIGNALS[entry["signal"]]
+        self.calibrator = make().fit(entry["read"], entry["right"])
+        self.threshold, self.target = entry["threshold"], entry["target"]
+
+    def __call__(self, said: float, search: list[float], again: float) -> float:
+        row = {"said": said, "search": search, "repeated": again}
+        return float(self.calibrator.predict([self.read(row)])[0])
 
 
 def out_of_fold(make, raw, right, groups, folds: int = 5) -> np.ndarray:
