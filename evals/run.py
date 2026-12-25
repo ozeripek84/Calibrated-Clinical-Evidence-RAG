@@ -206,6 +206,7 @@ def main() -> None:
         return save("grades", grade_check())
     jobs = plan(args.what, args.part, args.runs)
     calls = len(jobs) * (1 if args.once else 1 + answer.SAMPLES)
+    calls = round(calls * 1.4) if args.what == "guidelines" else calls  # asked for each version
     llm.confirm(args.yes, calls, calls * 1200, calls * 60)
     name = f"{args.what}-{file_name(config.LLM_MODEL)}" + (f"-{args.part}" if args.part else "")
     share = tuple(int(n) for n in args.share.split("/"))

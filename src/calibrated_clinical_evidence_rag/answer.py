@@ -20,10 +20,9 @@ LONGEST = 100  # words of a card that the model reads; 4 of the 209 cards have m
 SYSTEM = """You answer questions from guideline recommendations. You get a question and numbered \
 recommendations. Each one has a publisher, a date, the people it is for, a grade and a text.
 
-1. "cards": go through the recommendations one by one. Give the number of every one that answers \
-the question: the topic, the age and the condition of the person must fit. Two different ones can \
-fit, from two publishers, or an older version next to the current one. Then give both numbers, \
-even if they contradict each other or the older one has been replaced: the reader wants to see both.
+1. "cards": the numbers of the recommendations that answer the question. Compare the topic, the \
+age and the condition of the person with each recommendation. Usually exactly one fits. If two \
+publishers, or an older and a newer version, both speak about this person, give both numbers.
 2. If no recommendation is about what was asked, "cards" is an empty list. A recommendation about \
 a similar disease, another age group or another service does not answer the question. Never answer \
 from your own knowledge.
@@ -71,7 +70,7 @@ def prompt(question: str, cards: list[Card]) -> str:
     return f"Recommendations:\n\n{shown}\n\nQuestion: {question}"
 
 
-def ask(question: str, cards: list[Card], seed: int = 0, temperature: float = 0.3) -> Reply:
+def choose(question: str, cards: list[Card], seed: int, temperature: float) -> Reply:
     done = llm.complete(SYSTEM, prompt(question, cards), SCHEMA, seed, temperature)
     try:
         data = json.loads(done.text)
@@ -81,6 +80,26 @@ def ask(question: str, cards: list[Card], seed: int = 0, temperature: float = 0.
     except (ValueError, KeyError, TypeError):  # cut off or not the shape that was asked for
         reply = ((), "", 0.0)
     return Reply(*reply, done.input_tokens, done.output_tokens)
+
+
+def ask(question: str, cards: list[Card], seed: int = 0, temperature: float = 0.3) -> Reply:
+    """If another version or publisher speaks about the same topic, the model is asked a second
+    time with only those cards. Asked once with all of them, it names the newest and is silent
+    about the rest."""
+    first = choose(question, cards, seed, temperature)
+    chosen = [card for card in cards if card.id in first.cards]
+    topics, pages = {card.topic for card in chosen}, {card.page for card in chosen}
+    others = [card for card in cards if card.topic in topics and card.page not in pages]
+    if not others:
+        return first
+    second = choose(question, others, seed, temperature)
+    return Reply(
+        tuple(sorted(first.cards + second.cards)),
+        first.sentence,
+        min(first.said, second.said) if second.cards else first.said,
+        first.tokens_in + second.tokens_in,
+        first.tokens_out + second.tokens_out,
+    )
 
 
 def ask_again(question: str, cards: list[Card], seed: int, samples: int = SAMPLES) -> list[Reply]:

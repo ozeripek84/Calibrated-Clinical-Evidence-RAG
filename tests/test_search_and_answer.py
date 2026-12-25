@@ -2,6 +2,16 @@ from calibrated_clinical_evidence_rag import answer
 from calibrated_clinical_evidence_rag.index import record
 
 
+def newest(*numbers, sentence="Yes.", confidence=90):
+    """A model that sees the current version, and finds nothing if it gets only the older one."""
+
+    def reply(message, seed):
+        found = list(numbers) if "one banana a day" in message else []
+        return {"cards": found, "sentence": sentence, "confidence": confidence if found else 0}
+
+    return reply
+
+
 def test_search_finds_the_topic_and_ranks_words(index):
     hits = index.search("a banana for adults", limit=3)
     assert {h.card.topic for h in hits[:2]} == {"bananas"}
@@ -11,7 +21,7 @@ def test_search_finds_the_topic_and_ranks_words(index):
 
 
 def test_the_reply_points_to_cards_and_ignores_numbers_that_do_not_exist(cards, model):
-    model(lambda message, seed: {"cards": [1, 9, 0], "sentence": "Yes.", "confidence": 140})
+    model(newest(1, 9, 0, confidence=140))
     reply = answer.ask("banana?", cards)
     assert (reply.cards, reply.said) == (("bananas-2024#1",), 1.0)
 
@@ -25,6 +35,8 @@ def test_asking_again_changes_the_order_but_not_the_meaning_of_the_numbers(cards
     orders = set()
 
     def reply(message, seed):
+        if "one banana a day" not in message:
+            return {"cards": [], "sentence": "", "confidence": 0}
         orders.add(message)
         number = message.index("one banana a day")
         return {"cards": [message[:number].count("\n[") + message.startswith("[")],
@@ -37,7 +49,7 @@ def test_asking_again_changes_the_order_but_not_the_meaning_of_the_numbers(cards
 
 
 def test_a_sentence_stronger_than_the_grade_is_replaced(cards, model):
-    model(lambda message, seed: {"cards": [2], "sentence": "It is advised.", "confidence": 90})
+    model(newest(2, sentence="It is advised."))
     text = answer.write(answer.ask("Bananas for children?", cards), cards)
     assert "advised" not in text
     assert text.startswith("The panel concludes that the evidence is insufficient")
@@ -46,10 +58,24 @@ def test_a_sentence_stronger_than_the_grade_is_replaced(cards, model):
 
 def test_a_faithful_sentence_stays_and_is_cited(cards, model):
     said = "The panel recommends a daily banana."
-    model(lambda message, seed: {"cards": [1], "sentence": said, "confidence": 90})
+    model(newest(1, sentence=said))
     text = answer.write(answer.ask("At 45?", cards), cards)
     assert text.startswith(said)
     assert "2024-05-01, Recommendation Summary, grade B (recommended) https://" in text
+
+
+def test_the_other_version_is_asked_on_its_own(cards, model):
+    asked = []
+
+    def reply(message, seed):
+        asked.append(message)
+        return {"cards": [1], "sentence": "Yes.", "confidence": 100 - 30 * len(asked)}
+
+    model(reply)
+    result = answer.ask("At 55?", cards)
+    assert len(asked) == 2 and "one banana a day" not in asked[1] and "apple" not in asked[1]
+    assert result.cards == ("bananas-2016#1", "bananas-2024#1")
+    assert result.said == 0.4 and result.tokens_in == 20
 
 
 def test_two_versions_are_shown_side_by_side(cards, model):
