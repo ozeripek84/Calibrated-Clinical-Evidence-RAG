@@ -71,8 +71,9 @@ def test_a_run_can_be_stopped_and_shared(cards, model, monkeypatch, tmp_path):
 
 
 def test_sentences_of_the_model_stay_out_of_the_result_file():
-    row = {"id": 1, "sentence": "Everybody should have it.", "grades": [["insufficient evidence", "I"]]}
-    assert run.checked(row) == {"id": 1, "grades": row["grades"], "wording": "raised"}
+    grade = [["insufficient evidence", "I"]]
+    row = {"id": 1, "sentence": "Everybody should have it.", "grades": grade}
+    assert run.checked(row) == {"id": 1, "grades": grade, "wording": "raised"}
 
 
 def test_all_numbers_from_invented_answers():
