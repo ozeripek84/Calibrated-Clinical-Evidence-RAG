@@ -257,7 +257,9 @@ a sister question. Intervals draw whole topics, and the three runs of a question
 ## What did not work
 
 **Mixing the search by words into the ranking.** It is common advice; here it pushed good cards down, so the order comes
-from meaning alone and the words are only a signal of confidence.
+from meaning alone and the words are only a signal of confidence. The table counts all questions with an answer, the test
+part too, and it was looked at when the order was chosen: a small leak. The development questions alone give the same
+order among the first 3 and the first 6.
 
 <!-- search -->
 | Everything needed is among the (158 questions) | First 1 | First 3 | First 6 |
