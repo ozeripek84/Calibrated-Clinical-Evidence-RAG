@@ -22,6 +22,10 @@ def ask(args: argparse.Namespace) -> None:
     reply = answer.ask(args.question, cards)
     closest = "\n".join(f"  {answer.cite(card)}" for card in cards[:3])
     print("Not medical advice.\n")
+    if not reply.readable:
+        raise SystemExit(
+            "The model's reply could not be read. The guidelines may well have an answer."
+        )
     if not reply.cards:
         return print(f"No answer: nothing in these guidelines is about that. Closest:\n{closest}")
     try:

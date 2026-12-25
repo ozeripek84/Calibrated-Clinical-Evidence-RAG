@@ -1,5 +1,6 @@
 """Every provider path against a fake server: what is sent, what comes back, what an error does."""
 
+import importlib
 import json
 
 import anthropic
@@ -82,11 +83,23 @@ def test_openai_compatible(provider, server):
 
 def test_effort_is_sent_only_if_it_is_set(server, monkeypatch):
     seen = server("ollama", "some-model", (200, chat("a")), (200, chat("b")))
+    monkeypatch.setattr(config, "LLM_EFFORT", None)
     llm.complete("system", "message", SCHEMA)
     monkeypatch.setattr(config, "LLM_EFFORT", "none")
     llm.complete("system", "message", SCHEMA)
     assert "reasoning_effort" not in seen[0][1]
     assert seen[1][1]["reasoning_effort"] == "none"
+
+
+@pytest.mark.parametrize(("provider", "effort"), [("ollama", "none"), ("openai", None)])
+def test_a_local_model_answers_without_thinking_first(provider, effort, monkeypatch):
+    """As in the measurement. A model that thinks has no room left for its answer."""
+    with monkeypatch.context() as m:
+        m.setenv("LLM_PROVIDER", provider)
+        m.setenv("LLM_EFFORT", "")
+        importlib.reload(config)
+        assert effort == config.LLM_EFFORT
+    importlib.reload(config)
 
 
 def test_openai_compatible_endpoint_that_rejects_the_settings(server):

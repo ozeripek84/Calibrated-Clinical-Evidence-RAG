@@ -293,7 +293,7 @@ LLM_PROVIDER=openai
 LLM_MODEL=<model name>
 OPENAI_BASE_URL=https://<host>/v1
 OPENAI_API_KEY=<key>
-LLM_EFFORT=none   # only for a model that thinks before it answers
+LLM_EFFORT=none   # only for a model that thinks before it answers; the default with Ollama
 
 # or Anthropic
 LLM_PROVIDER=anthropic

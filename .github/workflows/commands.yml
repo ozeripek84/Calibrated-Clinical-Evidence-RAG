@@ -14,5 +14,6 @@ jobs:
           git clone https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG && cd Calibrated-Clinical-Evidence-RAG
           ollama pull qwen3.5:4b && uv run cce setup
           uv run cce ask "Should a 45-year-old woman have a mammogram?"
-          uv run cce ask "Should pregnant women be screened for syphilis?"
+          uv run cce ask "Should pregnant women be screened for syphilis?" | tee answer.txt
+          grep -q "^Confidence: " answer.txt # an answer with its confidence, not silence
           uv run cce ask "Which knee brace is best after a torn ligament?"

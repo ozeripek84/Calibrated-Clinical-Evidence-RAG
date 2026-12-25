@@ -54,6 +54,7 @@ class Reply:
     said: float  # its own confidence, 0 to 1
     tokens_in: int = 0
     tokens_out: int = 0
+    readable: bool = True  # False: cut off or not in the shape asked for, so it says nothing
 
 
 def show(number: int, card: Card) -> str:
@@ -77,8 +78,8 @@ def choose(question: str, cards: list[Card], seed: int, temperature: float) -> R
         chosen = {cards[n - 1].id for n in data["cards"] if 1 <= n <= len(cards)}
         said = min(max(float(data["confidence"]), 0), 100) / 100
         reply = (tuple(sorted(chosen)), str(data["sentence"]), said)
-    except (ValueError, KeyError, TypeError):  # cut off or not the shape that was asked for
-        reply = ((), "", 0.0)
+    except (ValueError, KeyError, TypeError):
+        return Reply((), "", 0.0, done.input_tokens, done.output_tokens, readable=False)
     return Reply(*reply, done.input_tokens, done.output_tokens)
 
 
@@ -99,6 +100,7 @@ def ask(question: str, cards: list[Card], seed: int = 0, temperature: float = 0.
         min(first.said, second.said) if second.cards else first.said,
         first.tokens_in + second.tokens_in,
         first.tokens_out + second.tokens_out,
+        second.readable,
     )
 
 

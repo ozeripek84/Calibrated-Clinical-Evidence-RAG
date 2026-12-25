@@ -1,4 +1,8 @@
-from calibrated_clinical_evidence_rag import answer
+import argparse
+
+import pytest
+
+from calibrated_clinical_evidence_rag import answer, cli
 from calibrated_clinical_evidence_rag.index import record
 
 
@@ -26,9 +30,13 @@ def test_the_reply_points_to_cards_and_ignores_numbers_that_do_not_exist(cards, 
     assert (reply.cards, reply.said) == (("bananas-2024#1",), 1.0)
 
 
-def test_a_broken_reply_is_silence(cards, model):
+def test_a_broken_reply_is_not_sold_as_a_gap_in_the_guidelines(index, cards, model, monkeypatch):
     model(lambda message, seed: '{"cards": [1')
-    assert answer.ask("banana?", cards).cards == ()
+    reply = answer.ask("banana?", cards)
+    assert (reply.cards, reply.readable) == ((), False)
+    monkeypatch.setattr("calibrated_clinical_evidence_rag.index.index", lambda: index)
+    with pytest.raises(SystemExit, match="could not be read"):
+        cli.ask(argparse.Namespace(question="banana?"))
 
 
 def test_asking_again_changes_the_order_but_not_the_meaning_of_the_numbers(cards, model):
