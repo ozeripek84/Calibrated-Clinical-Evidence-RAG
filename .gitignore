@@ -1,0 +1,9 @@
+# Downloaded guideline texts, everything built from them, and models never enter the repository.
+data/
+models/
+runs/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
