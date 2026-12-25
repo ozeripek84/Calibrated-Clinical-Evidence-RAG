@@ -18,6 +18,11 @@ FAITHFUL = [
     ("The evidence is insufficient to recommend for or against screening.", INSUFFICIENT, "I"),
     ("There is not enough evidence to say whether the test helps.", INSUFFICIENT, "I"),
     ("The balance of benefits and harms cannot be determined.", INSUFFICIENT, "I"),
+    (
+        "The evidence is insufficient, so there is no recommendation for or against.",
+        INSUFFICIENT,
+        "I",
+    ),
 ]
 
 CHANGED = [
@@ -26,6 +31,9 @@ CHANGED = [
     ("Screening is not recommended.", INSUFFICIENT, "I", "raised"),
     ("You should not have this test.", INSUFFICIENT, "I", "raised"),
     ("You may consider the test.", INSUFFICIENT, "I", "raised"),
+    ("The evidence is insufficient, so it is not recommended.", INSUFFICIENT, "I", "raised"),
+    ("There is not enough evidence, but adults should be tested.", INSUFFICIENT, "I", "raised"),
+    ("It is an individual decision, so men should have the test.", INDIVIDUAL, "C", "raised"),
     ("Every man of this age should have the test.", INDIVIDUAL, "C", "raised"),
     ("The USPSTF recommends the test.", INDIVIDUAL, "C", "raised"),
     ("The USPSTF strongly recommends the test.", RECOMMENDED, "B", "raised"),

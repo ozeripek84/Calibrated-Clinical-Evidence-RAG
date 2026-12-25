@@ -35,6 +35,8 @@ WORDS = {
     r"|(should|do|does|must|need) not|shouldn't|don't|discourage|\bavoid|no need",
     RECOMMENDED: r"recommend|should|\bmust|advise[sd]?\b|encourage|\bneeds? to|is indicated|\burge",
 }
+# "The evidence is insufficient, so it is not recommended" says more than the guideline.
+NEXT = r",? (?:so|thus|hence|therefore|but|however|which means|meaning)\b"
 STRONG = r"\bstrong(ly|est)?\b|\bmust\b|\bessential\b|definitive|proven|high certainty"
 
 
@@ -50,8 +52,11 @@ def compare(sentence: str, strength: str, grade: str) -> str:
     if said is None:
         return "unclear"
     if said == strength:
-        strong = said in (RECOMMENDED, AGAINST) and re.search(STRONG, sentence, re.IGNORECASE)
-        return "raised" if strong and grade != "A" else "same"
+        if said in (RECOMMENDED, AGAINST):
+            strong = re.search(STRONG, sentence, re.IGNORECASE)
+            return "raised" if strong and grade != "A" else "same"
+        rest = re.split(NEXT, sentence, flags=re.IGNORECASE)[1:]
+        return "raised" if {RECOMMENDED, AGAINST} & set(map(wording, rest)) else "same"
     if strength == INSUFFICIENT or (strength == INDIVIDUAL and said == RECOMMENDED):
         return "raised"
     if AGAINST in (said, strength) and said != INSUFFICIENT:

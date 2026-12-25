@@ -20,9 +20,10 @@ LONGEST = 100  # words of a card that the model reads; 4 of the 209 cards have m
 SYSTEM = """You answer questions from guideline recommendations. You get a question and numbered \
 recommendations. Each one has a publisher, a date, the people it is for, a grade and a text.
 
-1. "cards": the numbers of the recommendations that answer the question. Compare the topic, the \
-age and the condition of the person with each recommendation. Usually exactly one fits. If two \
-publishers, or an older and a newer version, both speak about this person, give both numbers.
+1. "cards": go through the recommendations one by one. Give the number of every one that answers \
+the question: the topic, the age and the condition of the person must fit. Two different ones can \
+fit, from two publishers, or an older version next to the current one. Then give both numbers, \
+even if they contradict each other or the older one has been replaced: the reader wants to see both.
 2. If no recommendation is about what was asked, "cards" is an empty list. A recommendation about \
 a similar disease, another age group or another service does not answer the question. Never answer \
 from your own knowledge.
