@@ -1,0 +1,1378 @@
+[
+ {
+  "page": "uspstf-ipv-2025",
+  "publisher": "USPSTF",
+  "topic": "ipv",
+  "title": "Intimate Partner Violence and Caregiver Abuse of Older or Vulnerable Adults: Screening",
+  "date": "2025-06-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/intimate-partner-violence-and-abuse-of-elderly-and-vulnerable-adults-screening",
+  "fingerprint": "06bb40e29e63"
+ },
+ {
+  "page": "uspstf-syphilis-pregnancy-2025",
+  "publisher": "USPSTF",
+  "topic": "syphilis-pregnancy",
+  "title": "Syphilis Infection During Pregnancy: Screening",
+  "date": "2025-05-13",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/syphilis-infection-in-pregnancy-screening",
+  "fingerprint": "df54d28a0d41"
+ },
+ {
+  "page": "uspstf-breastfeeding-2025",
+  "publisher": "USPSTF",
+  "topic": "breastfeeding",
+  "title": "Breastfeeding: Primary Care Behavioral Counseling Interventions",
+  "date": "2025-04-11",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/breastfeeding-primary-care-interventions",
+  "fingerprint": "0d93fe569cbb"
+ },
+ {
+  "page": "uspstf-food-insecurity-2025",
+  "publisher": "USPSTF",
+  "topic": "food-insecurity",
+  "title": "Food Insecurity: Screening",
+  "date": "2025-03-11",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/food-insecurity-screening",
+  "fingerprint": "26ed07005d32"
+ },
+ {
+  "page": "uspstf-osteoporosis-2025",
+  "publisher": "USPSTF",
+  "topic": "osteoporosis",
+  "title": "Osteoporosis to Prevent Fractures: Screening",
+  "date": "2025-01-14",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/osteoporosis-screening",
+  "fingerprint": "ef739bda5f40"
+ },
+ {
+  "page": "uspstf-iron-pregnancy-2024",
+  "publisher": "USPSTF",
+  "topic": "iron-pregnancy",
+  "title": "Iron Deficiency and Iron Deficiency Anemia During Pregnancy: Screening and Supplementation",
+  "date": "2024-08-20",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/iron-deficiency-anemia-in-pregnant-women-screening-and-supplementation",
+  "fingerprint": "82f504dc7aab"
+ },
+ {
+  "page": "uspstf-iron-pregnancy-2006",
+  "publisher": "USPSTF",
+  "topic": "iron-pregnancy",
+  "title": "Iron Deficiency Anemia: Screening",
+  "date": "2006-05-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/iron-deficiency-anemia-screening-2006",
+  "fingerprint": "24d8892008e9"
+ },
+ {
+  "page": "uspstf-child-bmi-2024",
+  "publisher": "USPSTF",
+  "topic": "child-bmi",
+  "title": "High Body Mass Index in Children and Adolescents: Interventions",
+  "date": "2024-06-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/obesity-in-children-and-adolescents-screening",
+  "fingerprint": "ad4ca061244d"
+ },
+ {
+  "page": "uspstf-falls-2024",
+  "publisher": "USPSTF",
+  "topic": "falls",
+  "title": "Falls Prevention in Community-Dwelling Older Adults: Interventions",
+  "date": "2024-06-04",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/falls-prevention-community-dwelling-older-adults-interventions",
+  "fingerprint": "8f9dce400b5c"
+ },
+ {
+  "page": "uspstf-breast-cancer-2024",
+  "publisher": "USPSTF",
+  "topic": "breast-cancer",
+  "title": "Breast Cancer: Screening",
+  "date": "2024-04-30",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/breast-cancer-screening",
+  "fingerprint": "e9eff0574b57"
+ },
+ {
+  "page": "uspstf-breast-cancer-2016",
+  "publisher": "USPSTF",
+  "topic": "breast-cancer",
+  "title": "Breast Cancer: Screening",
+  "date": "2016-01-11",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/breast-cancer-screening-january-2016",
+  "fingerprint": "cf9766f257f5"
+ },
+ {
+  "page": "uspstf-child-maltreatment-2024",
+  "publisher": "USPSTF",
+  "topic": "child-maltreatment",
+  "title": "Prevention of Child Maltreatment: Primary Care Interventions",
+  "date": "2024-03-19",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/child-maltreatment-primary-care-interventions",
+  "fingerprint": "78e6564195d9"
+ },
+ {
+  "page": "uspstf-speech-delay-2024",
+  "publisher": "USPSTF",
+  "topic": "speech-delay",
+  "title": "Speech and Language Delay and Disorders in Children: Screening",
+  "date": "2024-01-23",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/speech-and-language-delay-and-disorders-in-children-age-5-and-younger-screening",
+  "fingerprint": "46903c87b1b8"
+ },
+ {
+  "page": "uspstf-oral-health-adults-2023",
+  "publisher": "USPSTF",
+  "topic": "oral-health-adults",
+  "title": "Oral Health in Adults: Screening and Preventive Interventions",
+  "date": "2023-11-07",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/oral-health-adults-screening-preventive-interventions",
+  "fingerprint": "eafd3ae563d8"
+ },
+ {
+  "page": "uspstf-oral-health-children-2023",
+  "publisher": "USPSTF",
+  "topic": "oral-health-children",
+  "title": "Oral Health in Children and Adolescents Aged 5 to 17 Years: Screening and Preventive Interventions",
+  "date": "2023-11-07",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/oral-health-children-adolescents-screening-preventive-interventions",
+  "fingerprint": "ba938bd3f80c"
+ },
+ {
+  "page": "uspstf-preeclampsia-2023",
+  "publisher": "USPSTF",
+  "topic": "preeclampsia",
+  "title": "Hypertensive Disorders of Pregnancy: Screening",
+  "date": "2023-09-19",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hypertensive-disorders-pregnancy-screening",
+  "fingerprint": "b0c226db1c0d"
+ },
+ {
+  "page": "uspstf-hiv-prep-2023",
+  "publisher": "USPSTF",
+  "topic": "hiv-prep",
+  "title": "Prevention of Acquisition of HIV: Preexposure Prophylaxis",
+  "date": "2023-08-22",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/prevention-of-human-immunodeficiency-virus-hiv-infection-pre-exposure-prophylaxis",
+  "fingerprint": "7488e8f44383"
+ },
+ {
+  "page": "uspstf-folic-acid-2023",
+  "publisher": "USPSTF",
+  "topic": "folic-acid",
+  "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Preventive Medication",
+  "date": "2023-08-01",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+  "fingerprint": "563c72b29f06"
+ },
+ {
+  "page": "uspstf-child-lipids-2023",
+  "publisher": "USPSTF",
+  "topic": "child-lipids",
+  "title": "Lipid Disorders in Children and Adolescents: Screening",
+  "date": "2023-07-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lipid-disorders-in-children-screening",
+  "fingerprint": "dcccd51a896a"
+ },
+ {
+  "page": "uspstf-anxiety-adults-2023",
+  "publisher": "USPSTF",
+  "topic": "anxiety-adults",
+  "title": "Anxiety Disorders in Adults: Screening",
+  "date": "2023-06-20",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/anxiety-adults-screening",
+  "fingerprint": "bbabbb44f7e4"
+ },
+ {
+  "page": "uspstf-depression-adults-2023",
+  "publisher": "USPSTF",
+  "topic": "depression-adults",
+  "title": "Depression and Suicide Risk in Adults: Screening",
+  "date": "2023-06-20",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-depression-suicide-risk-adults",
+  "fingerprint": "fe2de08bfe60"
+ },
+ {
+  "page": "uspstf-latent-tuberculosis-2023",
+  "publisher": "USPSTF",
+  "topic": "latent-tuberculosis",
+  "title": "Latent Tuberculosis Infection in Adults: Screening",
+  "date": "2023-05-02",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/latent-tuberculosis-infection-screening",
+  "fingerprint": "edfe42308e41"
+ },
+ {
+  "page": "uspstf-skin-cancer-2023",
+  "publisher": "USPSTF",
+  "topic": "skin-cancer",
+  "title": "Skin Cancer: Screening",
+  "date": "2023-04-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/skin-cancer-screening",
+  "fingerprint": "303430d2d405"
+ },
+ {
+  "page": "uspstf-genital-herpes-2023",
+  "publisher": "USPSTF",
+  "topic": "genital-herpes",
+  "title": "Genital Herpes Infection: Serologic Screening",
+  "date": "2023-02-14",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/genital-herpes-serologic-screening",
+  "fingerprint": "e23cbd093533"
+ },
+ {
+  "page": "uspstf-sleep-apnea-2022",
+  "publisher": "USPSTF",
+  "topic": "sleep-apnea",
+  "title": "Obstructive Sleep Apnea in Adults: Screening",
+  "date": "2022-11-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/obstructive-sleep-apnea-in-adults-screening",
+  "fingerprint": "32499e6b8bff"
+ },
+ {
+  "page": "uspstf-hormone-therapy-2022",
+  "publisher": "USPSTF",
+  "topic": "hormone-therapy",
+  "title": "Hormone Therapy in Postmenopausal Persons: Primary Prevention of Chronic Conditions",
+  "date": "2022-11-01",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/menopausal-hormone-therapy-preventive-medication",
+  "fingerprint": "7d04a46e0452"
+ },
+ {
+  "page": "uspstf-anxiety-children-2022",
+  "publisher": "USPSTF",
+  "topic": "anxiety-children",
+  "title": "Anxiety in Children and Adolescents: Screening",
+  "date": "2022-10-11",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-anxiety-children-adolescents",
+  "fingerprint": "436d04aad2de"
+ },
+ {
+  "page": "uspstf-depression-children-2022",
+  "publisher": "USPSTF",
+  "topic": "depression-children",
+  "title": "Depression and Suicide Risk in Children and Adolescents: Screening",
+  "date": "2022-10-11",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-depression-suicide-risk-children-adolescents",
+  "fingerprint": "bd72f280f9e5"
+ },
+ {
+  "page": "uspstf-syphilis-2022",
+  "publisher": "USPSTF",
+  "topic": "syphilis",
+  "title": "Syphilis Infection in Nonpregnant Adolescents and Adults: Screening",
+  "date": "2022-09-27",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/syphilis-infection-nonpregnant-adults-adolescents-screening",
+  "fingerprint": "c544169478f7"
+ },
+ {
+  "page": "uspstf-child-diabetes-2022",
+  "publisher": "USPSTF",
+  "topic": "child-diabetes",
+  "title": "Prediabetes and Type 2 Diabetes in Children and Adolescents: Screening",
+  "date": "2022-09-13",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/prediabetes-type2-diabetes-children-adolescents-screening",
+  "fingerprint": "1bee45856a61"
+ },
+ {
+  "page": "uspstf-statins-2022",
+  "publisher": "USPSTF",
+  "topic": "statins",
+  "title": "Statin Use for the Primary Prevention of Cardiovascular Disease in Adults: Preventive Medication",
+  "date": "2022-08-23",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/statin-use-in-adults-preventive-medication",
+  "fingerprint": "243cefe3b708"
+ },
+ {
+  "page": "uspstf-diet-low-risk-2022",
+  "publisher": "USPSTF",
+  "topic": "diet-low-risk",
+  "title": "Healthy Diet and Physical Activity for Cardiovascular Disease Prevention in Adults Without Cardiovascular Disease Risk Factors: Behavioral Counseling Interventions",
+  "date": "2022-07-26",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/healthy-lifestyle-and-physical-activity-for-cvd-prevention-adults-without-known-risk-factors-behavioral-counseling",
+  "fingerprint": "b16ff4246137"
+ },
+ {
+  "page": "uspstf-vitamins-2022",
+  "publisher": "USPSTF",
+  "topic": "vitamins",
+  "title": "Vitamin, Mineral, and Multivitamin Supplementation to Prevent Cardiovascular Disease and Cancer: Preventive Medication",
+  "date": "2022-06-21",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/vitamin-supplementation-to-prevent-cvd-and-cancer-preventive-medication",
+  "fingerprint": "f5d0c345b772"
+ },
+ {
+  "page": "uspstf-vision-older-adults-2022",
+  "publisher": "USPSTF",
+  "topic": "vision-older-adults",
+  "title": "Impaired Visual Acuity in Older Adults: Screening",
+  "date": "2022-05-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/impaired-visual-acuity-screening-older-adults",
+  "fingerprint": "91c2c265f478"
+ },
+ {
+  "page": "uspstf-glaucoma-2022",
+  "publisher": "USPSTF",
+  "topic": "glaucoma",
+  "title": "Primary Open-Angle Glaucoma: Screening",
+  "date": "2022-05-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/primary-open-angle-glaucoma-screening",
+  "fingerprint": "2bc6a6345951"
+ },
+ {
+  "page": "uspstf-copd-2022",
+  "publisher": "USPSTF",
+  "topic": "copd",
+  "title": "Chronic Obstructive Pulmonary Disease: Screening",
+  "date": "2022-05-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/chronic-obstructive-pulmonary-disease-screening",
+  "fingerprint": "812682d27592"
+ },
+ {
+  "page": "uspstf-aspirin-2022",
+  "publisher": "USPSTF",
+  "topic": "aspirin",
+  "title": "Aspirin Use to Prevent Cardiovascular Disease: Preventive Medication",
+  "date": "2022-04-26",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/aspirin-to-prevent-cardiovascular-disease-preventive-medication",
+  "fingerprint": "22e887909938"
+ },
+ {
+  "page": "uspstf-aspirin-2016",
+  "publisher": "USPSTF",
+  "topic": "aspirin",
+  "title": "Aspirin Use to Prevent Cardiovascular Disease and Colorectal Cancer: Preventive Medication",
+  "date": "2016-04-11",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/aspirin-to-prevent-cardiovascular-disease-and-cancer-april-2016",
+  "fingerprint": "8928b2b71bd7"
+ },
+ {
+  "page": "uspstf-eating-disorders-2022",
+  "publisher": "USPSTF",
+  "topic": "eating-disorders",
+  "title": "Eating Disorders in Adolescents and Adults: Screening",
+  "date": "2022-03-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-eating-disorders-adolescents-adults",
+  "fingerprint": "d9d33294edf1"
+ },
+ {
+  "page": "uspstf-atrial-fibrillation-2022",
+  "publisher": "USPSTF",
+  "topic": "atrial-fibrillation",
+  "title": "Atrial Fibrillation: Screening",
+  "date": "2022-01-25",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/atrial-fibrillation-screening",
+  "fingerprint": "ea44cb622bf0"
+ },
+ {
+  "page": "uspstf-dental-caries-2021",
+  "publisher": "USPSTF",
+  "topic": "dental-caries",
+  "title": "Prevention of Dental Caries in Children Younger Than 5 Years: Screening and Interventions",
+  "date": "2021-12-07",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/prevention-of-dental-caries-in-children-younger-than-age-5-years-screening-and-interventions1",
+  "fingerprint": "35eb6dbc9cf5"
+ },
+ {
+  "page": "uspstf-aspirin-preeclampsia-2021",
+  "publisher": "USPSTF",
+  "topic": "aspirin-preeclampsia",
+  "title": "Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: Preventive Medication",
+  "date": "2021-09-28",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication",
+  "fingerprint": "10510d5eb4c5"
+ },
+ {
+  "page": "uspstf-chlamydia-gonorrhea-2021",
+  "publisher": "USPSTF",
+  "topic": "chlamydia-gonorrhea",
+  "title": "Chlamydia and Gonorrhea: Screening",
+  "date": "2021-09-14",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/chlamydia-and-gonorrhea-screening",
+  "fingerprint": "96eb1a5f4de8"
+ },
+ {
+  "page": "uspstf-diabetes-2021",
+  "publisher": "USPSTF",
+  "topic": "diabetes",
+  "title": "Prediabetes and Type 2 Diabetes: Screening",
+  "date": "2021-08-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes",
+  "fingerprint": "0129f2f728d2"
+ },
+ {
+  "page": "uspstf-diabetes-2015",
+  "publisher": "USPSTF",
+  "topic": "diabetes",
+  "title": "Abnormal Blood Glucose and Type 2 Diabetes Mellitus: Screening",
+  "date": "2015-10-26",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-for-abnormal-blood-glucose-and-type-2-diabetes-october-2015",
+  "fingerprint": "4f6921994d65"
+ },
+ {
+  "page": "uspstf-gestational-diabetes-2021",
+  "publisher": "USPSTF",
+  "topic": "gestational-diabetes",
+  "title": "Gestational Diabetes: Screening",
+  "date": "2021-08-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/gestational-diabetes-screening",
+  "fingerprint": "a7a120c376c1"
+ },
+ {
+  "page": "uspstf-pregnancy-weight-2021",
+  "publisher": "USPSTF",
+  "topic": "pregnancy-weight",
+  "title": "Healthy Weight and Weight Gain In Pregnancy: Behavioral Counseling Interventions",
+  "date": "2021-05-25",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/healthy-weight-and-weight-gain-during-pregnancy-behavioral-counseling-interventions",
+  "fingerprint": "8956316f6d4d"
+ },
+ {
+  "page": "uspstf-colorectal-cancer-2021",
+  "publisher": "USPSTF",
+  "topic": "colorectal-cancer",
+  "title": "Colorectal Cancer: Screening",
+  "date": "2021-05-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/colorectal-cancer-screening",
+  "fingerprint": "19a7f8fd0b2e"
+ },
+ {
+  "page": "uspstf-colorectal-cancer-2016",
+  "publisher": "USPSTF",
+  "topic": "colorectal-cancer",
+  "title": "Colorectal Cancer: Screening",
+  "date": "2016-06-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/colorectal-cancer-screening-june-2016",
+  "fingerprint": "94683b018241"
+ },
+ {
+  "page": "uspstf-hypertension-2021",
+  "publisher": "USPSTF",
+  "topic": "hypertension",
+  "title": "Hypertension in Adults: Screening",
+  "date": "2021-04-27",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hypertension-in-adults-screening",
+  "fingerprint": "c87d814bf7b2"
+ },
+ {
+  "page": "uspstf-vitamin-d-deficiency-2021",
+  "publisher": "USPSTF",
+  "topic": "vitamin-d-deficiency",
+  "title": "Vitamin D Deficiency in Adults: Screening",
+  "date": "2021-04-13",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/vitamin-d-deficiency-screening",
+  "fingerprint": "25335f6c33c8"
+ },
+ {
+  "page": "uspstf-hearing-older-adults-2021",
+  "publisher": "USPSTF",
+  "topic": "hearing-older-adults",
+  "title": "Hearing Loss in Older Adults: Screening",
+  "date": "2021-03-23",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hearing-loss-in-older-adults-screening",
+  "fingerprint": "684decc898b1"
+ },
+ {
+  "page": "uspstf-lung-cancer-2021",
+  "publisher": "USPSTF",
+  "topic": "lung-cancer",
+  "title": "Lung Cancer: Screening",
+  "date": "2021-03-09",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening",
+  "fingerprint": "a65275804daa"
+ },
+ {
+  "page": "uspstf-lung-cancer-2013",
+  "publisher": "USPSTF",
+  "topic": "lung-cancer",
+  "title": "Lung Cancer: Screening",
+  "date": "2013-12-31",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening-december-2013",
+  "fingerprint": "e83b8181cf4b"
+ },
+ {
+  "page": "uspstf-carotid-stenosis-2021",
+  "publisher": "USPSTF",
+  "topic": "carotid-stenosis",
+  "title": "Asymptomatic Carotid Artery Stenosis: Screening",
+  "date": "2021-02-02",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/carotid-artery-stenosis-screening",
+  "fingerprint": "c9ca9bd6bfb7"
+ },
+ {
+  "page": "uspstf-tobacco-adults-2021",
+  "publisher": "USPSTF",
+  "topic": "tobacco-adults",
+  "title": "Tobacco Smoking Cessation in Adults, Including Pregnant Persons: Interventions",
+  "date": "2021-01-19",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions",
+  "fingerprint": "6e5967834e8a"
+ },
+ {
+  "page": "uspstf-hepatitis-b-2020",
+  "publisher": "USPSTF",
+  "topic": "hepatitis-b",
+  "title": "Hepatitis B Virus Infection in Adolescents and Adults: Screening",
+  "date": "2020-12-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hepatitis-b-virus-infection-screening",
+  "fingerprint": "adcdb911f3f9"
+ },
+ {
+  "page": "uspstf-diet-high-risk-2020",
+  "publisher": "USPSTF",
+  "topic": "diet-high-risk",
+  "title": "Healthy Diet and Physical Activity for Cardiovascular Disease Prevention in Adults With Cardiovascular Risk Factors: Behavioral Counseling Interventions",
+  "date": "2020-11-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/healthy-diet-and-physical-activity-counseling-adults-with-high-risk-of-cvd",
+  "fingerprint": "d58f4d2b5beb"
+ },
+ {
+  "page": "uspstf-child-blood-pressure-2020",
+  "publisher": "USPSTF",
+  "topic": "child-blood-pressure",
+  "title": "High Blood Pressure in Children and Adolescents: Screening",
+  "date": "2020-11-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/blood-pressure-in-children-and-adolescents-hypertension-screening",
+  "fingerprint": "023a5a1a49d5"
+ },
+ {
+  "page": "uspstf-sti-counseling-2020",
+  "publisher": "USPSTF",
+  "topic": "sti-counseling",
+  "title": "Sexually Transmitted Infections: Behavioral Counseling",
+  "date": "2020-08-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/sexually-transmitted-infections-behavioral-counseling",
+  "fingerprint": "c80ab01450ae"
+ },
+ {
+  "page": "uspstf-drug-use-2020",
+  "publisher": "USPSTF",
+  "topic": "drug-use",
+  "title": "Unhealthy Drug Use: Screening",
+  "date": "2020-06-09",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/drug-use-illicit-screening",
+  "fingerprint": "db1db99667ad"
+ },
+ {
+  "page": "uspstf-drug-use-2008",
+  "publisher": "USPSTF",
+  "topic": "drug-use",
+  "title": "Drug Use, Illicit: Screening",
+  "date": "2008-01-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/drug-use-illicit-screening-january-2008",
+  "fingerprint": "6317d373e5b1"
+ },
+ {
+  "page": "uspstf-child-drug-use-2020",
+  "publisher": "USPSTF",
+  "topic": "child-drug-use",
+  "title": "Illicit Drug Use in Children, Adolescents, and Young Adults: Primary Care-Based Interventions",
+  "date": "2020-05-26",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/drug-use-illicit-primary-care-interventions-for-children-and-adolescents",
+  "fingerprint": "e94ec74bb33b"
+ },
+ {
+  "page": "uspstf-tobacco-children-2020",
+  "publisher": "USPSTF",
+  "topic": "tobacco-children",
+  "title": "Tobacco Use in Children and Adolescents: Primary Care Interventions",
+  "date": "2020-04-28",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/tobacco-and-nicotine-use-prevention-in-children-and-adolescents-primary-care-interventions",
+  "fingerprint": "91e3fbaf693f"
+ },
+ {
+  "page": "uspstf-bacterial-vaginosis-2020",
+  "publisher": "USPSTF",
+  "topic": "bacterial-vaginosis",
+  "title": "Bacterial Vaginosis in Pregnant Persons to Prevent Preterm Delivery: Screening",
+  "date": "2020-04-07",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/bacterial-vaginosis-in-pregnancy-to-prevent-preterm-delivery-screening",
+  "fingerprint": "c6af6fe2f4b7"
+ },
+ {
+  "page": "uspstf-hepatitis-c-2020",
+  "publisher": "USPSTF",
+  "topic": "hepatitis-c",
+  "title": "Hepatitis C Virus Infection in Adolescents and Adults: Screening",
+  "date": "2020-03-02",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hepatitis-c-screening",
+  "fingerprint": "3321c81b4f96"
+ },
+ {
+  "page": "uspstf-hepatitis-c-2013",
+  "publisher": "USPSTF",
+  "topic": "hepatitis-c",
+  "title": "Hepatitis C: Screening",
+  "date": "2013-06-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hepatitis-c-screening-2013",
+  "fingerprint": "65ce5034d7fe"
+ },
+ {
+  "page": "uspstf-cognitive-impairment-2020",
+  "publisher": "USPSTF",
+  "topic": "cognitive-impairment",
+  "title": "Cognitive Impairment in Older Adults: Screening",
+  "date": "2020-02-25",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/cognitive-impairment-in-older-adults-screening",
+  "fingerprint": "944ff46ccb06"
+ },
+ {
+  "page": "uspstf-aortic-aneurysm-2019",
+  "publisher": "USPSTF",
+  "topic": "aortic-aneurysm",
+  "title": "Abdominal Aortic Aneurysm: Screening",
+  "date": "2019-12-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+  "fingerprint": "c792ede0d73d"
+ },
+ {
+  "page": "uspstf-bacteriuria-2019",
+  "publisher": "USPSTF",
+  "topic": "bacteriuria",
+  "title": "Asymptomatic Bacteriuria in Adults: Screening",
+  "date": "2019-09-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/asymptomatic-bacteriuria-in-adults-screening",
+  "fingerprint": "2fbe9542a38f"
+ },
+ {
+  "page": "uspstf-bacteriuria-2008",
+  "publisher": "USPSTF",
+  "topic": "bacteriuria",
+  "title": "Asymptomatic Bacteriuria in Adults: Screening",
+  "date": "2008-07-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/asymptomatic-bacteriuria-in-adults-screening-2008",
+  "fingerprint": "fd0ae5fecb97"
+ },
+ {
+  "page": "uspstf-breast-cancer-medication-2019",
+  "publisher": "USPSTF",
+  "topic": "breast-cancer-medication",
+  "title": "Breast Cancer: Medication Use to Reduce Risk",
+  "date": "2019-09-03",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/breast-cancer-medications-for-risk-reduction",
+  "fingerprint": "840282ae7b43"
+ },
+ {
+  "page": "uspstf-brca-2019",
+  "publisher": "USPSTF",
+  "topic": "brca",
+  "title": "BRCA-Related Cancer: Risk Assessment, Genetic Counseling, and Genetic Testing",
+  "date": "2019-08-20",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/brca-related-cancer-risk-assessment-genetic-counseling-and-genetic-testing",
+  "fingerprint": "90b6c7dedb83"
+ },
+ {
+  "page": "uspstf-pancreatic-cancer-2019",
+  "publisher": "USPSTF",
+  "topic": "pancreatic-cancer",
+  "title": "Pancreatic Cancer: Screening",
+  "date": "2019-08-06",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/pancreatic-cancer-screening",
+  "fingerprint": "3c5fefcb6886"
+ },
+ {
+  "page": "uspstf-hepatitis-b-pregnancy-2019",
+  "publisher": "USPSTF",
+  "topic": "hepatitis-b-pregnancy",
+  "title": "Hepatitis B Virus Infection in Pregnant Women: Screening",
+  "date": "2019-07-23",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/hepatitis-b-virus-infection-in-pregnant-women-screening",
+  "fingerprint": "277d88384f62"
+ },
+ {
+  "page": "uspstf-hiv-2019",
+  "publisher": "USPSTF",
+  "topic": "hiv",
+  "title": "Human Immunodeficiency Virus (HIV) Infection: Screening",
+  "date": "2019-06-11",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/human-immunodeficiency-virus-hiv-infection-screening",
+  "fingerprint": "1cfadfa20317"
+ },
+ {
+  "page": "uspstf-perinatal-depression-2019",
+  "publisher": "USPSTF",
+  "topic": "perinatal-depression",
+  "title": "Perinatal Depression: Preventive Interventions",
+  "date": "2019-02-12",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/perinatal-depression-preventive-interventions",
+  "fingerprint": "de001203fd32"
+ },
+ {
+  "page": "uspstf-newborn-eyes-2019",
+  "publisher": "USPSTF",
+  "topic": "newborn-eyes",
+  "title": "Ocular Prophylaxis for Gonococcal Ophthalmia Neonatorum: Preventive Medication",
+  "date": "2019-01-29",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/ocular-prophylaxis-for-gonococcal-ophthalmia-neonatorum-preventive-medication",
+  "fingerprint": "b392ad931912"
+ },
+ {
+  "page": "uspstf-alcohol-2018",
+  "publisher": "USPSTF",
+  "topic": "alcohol",
+  "title": "Unhealthy Alcohol Use in Adolescents and Adults: Screening and Behavioral Counseling Interventions",
+  "date": "2018-11-13",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/unhealthy-alcohol-use-in-adolescents-and-adults-screening-and-behavioral-counseling-interventions",
+  "fingerprint": "190577ffcab4"
+ },
+ {
+  "page": "uspstf-adult-weight-2018",
+  "publisher": "USPSTF",
+  "topic": "adult-weight",
+  "title": "Weight Loss to Prevent Obesity-Related Morbidity and Mortality in Adults: Behavioral Interventions",
+  "date": "2018-09-18",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/obesity-in-adults-interventions",
+  "fingerprint": "919afc6282f1"
+ },
+ {
+  "page": "uspstf-cervical-cancer-2018",
+  "publisher": "USPSTF",
+  "topic": "cervical-cancer",
+  "title": "Cervical Cancer: Screening",
+  "date": "2018-08-21",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/cervical-cancer-screening",
+  "fingerprint": "9e62921bcc6e"
+ },
+ {
+  "page": "uspstf-peripheral-artery-disease-2018",
+  "publisher": "USPSTF",
+  "topic": "peripheral-artery-disease",
+  "title": "Peripheral Artery Disease and Cardiovascular Disease: Screening and Risk Assessment With the Ankle-Brachial Index",
+  "date": "2018-07-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index",
+  "fingerprint": "f6ed9ba0134c"
+ },
+ {
+  "page": "uspstf-heart-risk-markers-2018",
+  "publisher": "USPSTF",
+  "topic": "heart-risk-markers",
+  "title": "Cardiovascular Disease: Risk Assessment With Nontraditional Risk Factors",
+  "date": "2018-07-10",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/cardiovascular-disease-screening-using-nontraditional-risk-assessment",
+  "fingerprint": "a464aa8f664b"
+ },
+ {
+  "page": "uspstf-electrocardiography-2018",
+  "publisher": "USPSTF",
+  "topic": "electrocardiography",
+  "title": "Cardiovascular Disease Risk: Screening With Electrocardiography",
+  "date": "2018-06-12",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/cardiovascular-disease-risk-screening-with-electrocardiography",
+  "fingerprint": "4ae1ac912f38"
+ },
+ {
+  "page": "uspstf-prostate-cancer-2018",
+  "publisher": "USPSTF",
+  "topic": "prostate-cancer",
+  "title": "Prostate Cancer: Screening",
+  "date": "2018-05-08",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/prostate-cancer-screening",
+  "fingerprint": "e32f8627ba20"
+ },
+ {
+  "page": "uspstf-prostate-cancer-2012",
+  "publisher": "USPSTF",
+  "topic": "prostate-cancer",
+  "title": "Prostate Cancer: Screening",
+  "date": "2012-05-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/prostate-cancer-screening-2012",
+  "fingerprint": "2958da1f81ba"
+ },
+ {
+  "page": "uspstf-vitamin-d-fractures-2018",
+  "publisher": "USPSTF",
+  "topic": "vitamin-d-fractures",
+  "title": "Vitamin D, Calcium, or Combined Supplementation for the Primary Prevention of Fractures in Community-Dwelling Adults: Preventive Medication",
+  "date": "2018-04-17",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/vitamin-d-calcium-or-combined-supplementation-for-the-primary-prevention-of-fractures-in-adults-preventive-medication",
+  "fingerprint": "df969262a122"
+ },
+ {
+  "page": "uspstf-skin-cancer-counseling-2018",
+  "publisher": "USPSTF",
+  "topic": "skin-cancer-counseling",
+  "title": "Skin Cancer Prevention: Behavioral Counseling",
+  "date": "2018-03-20",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/skin-cancer-counseling",
+  "fingerprint": "7180488c63e5"
+ },
+ {
+  "page": "uspstf-skin-cancer-counseling-2012",
+  "publisher": "USPSTF",
+  "topic": "skin-cancer-counseling",
+  "title": "Skin Cancer: Counseling, 2012",
+  "date": "2012-05-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/skin-cancer-counseling-2012",
+  "fingerprint": "f447e194ef3f"
+ },
+ {
+  "page": "uspstf-ovarian-cancer-2018",
+  "publisher": "USPSTF",
+  "topic": "ovarian-cancer",
+  "title": "Ovarian Cancer: Screening",
+  "date": "2018-02-13",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/ovarian-cancer-screening",
+  "fingerprint": "073e94e7e48e"
+ },
+ {
+  "page": "uspstf-scoliosis-2018",
+  "publisher": "USPSTF",
+  "topic": "scoliosis",
+  "title": "Adolescent Idiopathic Scoliosis: Screening",
+  "date": "2018-01-09",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/adolescent-idiopathic-scoliosis-screening",
+  "fingerprint": "4f5c0014ec63"
+ },
+ {
+  "page": "uspstf-scoliosis-2004",
+  "publisher": "USPSTF",
+  "topic": "scoliosis",
+  "title": "Idiopathic Scoliosis in Adolescents: Screening",
+  "date": "2004-06-15",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/idiopathic-scoliosis-in-adolescents-screening-2004",
+  "fingerprint": "16327637c3bf"
+ },
+ {
+  "page": "uspstf-child-vision-2017",
+  "publisher": "USPSTF",
+  "topic": "child-vision",
+  "title": "Vision in Children Ages 6 Months to 5 Years: Screening",
+  "date": "2017-09-05",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/vision-in-children-ages-6-months-to-5-years-screening",
+  "fingerprint": "1f9de308cd24"
+ },
+ {
+  "page": "uspstf-thyroid-cancer-2017",
+  "publisher": "USPSTF",
+  "topic": "thyroid-cancer",
+  "title": "Thyroid Cancer: Screening",
+  "date": "2017-05-09",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/thyroid-cancer-screening",
+  "fingerprint": "9375bc0f1734"
+ },
+ {
+  "page": "uspstf-celiac-disease-2017",
+  "publisher": "USPSTF",
+  "topic": "celiac-disease",
+  "title": "Celiac Disease: Screening",
+  "date": "2017-03-28",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/celiac-disease-screening",
+  "fingerprint": "687e5f739e67"
+ },
+ {
+  "page": "uspstf-autism-2016",
+  "publisher": "USPSTF",
+  "topic": "autism",
+  "title": "Autism Spectrum Disorder in Young Children: Screening",
+  "date": "2016-02-16",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/autism-spectrum-disorder-in-young-children-screening",
+  "fingerprint": "204698fb324b"
+ },
+ {
+  "page": "uspstf-child-iron-2015",
+  "publisher": "USPSTF",
+  "topic": "child-iron",
+  "title": "Iron Deficiency Anemia in Young Children: Screening",
+  "date": "2015-09-07",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/iron-deficiency-anemia-in-young-children-screening",
+  "fingerprint": "7dd3dc916802"
+ },
+ {
+  "page": "uspstf-thyroid-dysfunction-2015",
+  "publisher": "USPSTF",
+  "topic": "thyroid-dysfunction",
+  "title": "Thyroid Dysfunction: Screening",
+  "date": "2015-03-24",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/thyroid-dysfunction-screening",
+  "fingerprint": "3c14b2a33689"
+ },
+ {
+  "page": "uspstf-oral-cancer-2013",
+  "publisher": "USPSTF",
+  "topic": "oral-cancer",
+  "title": "Oral Cancer: Screening",
+  "date": "2013-11-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/oral-cancer-screening",
+  "fingerprint": "e04f3928c38a"
+ },
+ {
+  "page": "uspstf-bladder-cancer-2011",
+  "publisher": "USPSTF",
+  "topic": "bladder-cancer",
+  "title": "Bladder Cancer in Adults: Screening",
+  "date": "2011-08-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/bladder-cancer-in-adults-screening",
+  "fingerprint": "db5e0df52ebd"
+ },
+ {
+  "page": "uspstf-bladder-cancer-2004",
+  "publisher": "USPSTF",
+  "topic": "bladder-cancer",
+  "title": "Bladder Cancer in Adults: Screening, 2004",
+  "date": "2004-06-07",
+  "current": false,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/bladder-cancer-screening-2004",
+  "fingerprint": "87944b2c4cb6"
+ },
+ {
+  "page": "uspstf-testicular-cancer-2011",
+  "publisher": "USPSTF",
+  "topic": "testicular-cancer",
+  "title": "Testicular Cancer: Screening",
+  "date": "2011-04-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/testicular-cancer-screening",
+  "fingerprint": "1886b9df3cf6"
+ },
+ {
+  "page": "uspstf-rh-incompatibility-2004",
+  "publisher": "USPSTF",
+  "topic": "rh-incompatibility",
+  "title": "Rh(D) Incompatibility: Screening",
+  "date": "2004-02-15",
+  "current": true,
+  "url": "https://uspstf.ahrq.gov/uspstf/recommendation/rh-d-incompatibility-screening",
+  "fingerprint": "350c6d6ee119"
+ },
+ {
+  "page": "cdc-opioids-2022",
+  "publisher": "CDC",
+  "title": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain",
+  "date": "2022-11-04",
+  "current": true,
+  "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+  "recommendations": [
+   {
+    "topic": "initiating-opioids-acute-pain",
+    "section": "Recommendation 1",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "Nonopioid therapies are at least as effective"
+   },
+   {
+    "topic": "initiating-opioids-chronic-pain",
+    "section": "Recommendation 2",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "Nonopioid therapies are preferred for subacute"
+   },
+   {
+    "topic": "opioid-formulation",
+    "section": "Recommendation 3",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "When starting opioid therapy for acute, subacute, or chronic pain, clinicians should prescribe immediate"
+   },
+   {
+    "topic": "opioid-dosage",
+    "section": "Recommendation 4",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "When opioids are initiated for opioid-na"
+   },
+   {
+    "topic": "opioid-tapering",
+    "section": "Recommendation 5",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "For patients already receiving opioid therapy"
+   },
+   {
+    "topic": "opioid-duration",
+    "section": "Recommendation 6",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "When opioids are needed for acute pain"
+   },
+   {
+    "topic": "opioid-follow-up",
+    "section": "Recommendation 7",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "Clinicians should evaluate benefits and risks with patients within"
+   },
+   {
+    "topic": "opioid-harms-naloxone",
+    "section": "Recommendation 8",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "Before starting and periodically during continuation"
+   },
+   {
+    "topic": "opioid-pdmp",
+    "section": "Recommendation 9",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "When prescribing initial opioid therapy"
+   },
+   {
+    "topic": "opioid-toxicology-testing",
+    "section": "Recommendation 10",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "When prescribing opioids for subacute or chronic pain"
+   },
+   {
+    "topic": "opioid-benzodiazepines",
+    "section": "Recommendation 11",
+    "population": "Adults 18 years or older with pain, outside sickle cell disease, cancer, palliative and end-of-life care",
+    "from": "Clinicians should use particular caution"
+   },
+   {
+    "topic": "opioid-use-disorder-treatment",
+    "section": "Recommendation 12",
+    "population": "Patients with opioid use disorder",
+    "from": "Clinicians should offer or arrange treatment"
+   }
+  ],
+  "fingerprint": "7496fea56b47"
+ },
+ {
+  "page": "cdc-hepatitis-b-2023",
+  "publisher": "CDC",
+  "title": "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations",
+  "date": "2023-03-10",
+  "current": true,
+  "url": "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+  "recommendations": [
+   {
+    "topic": "hepatitis-b",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Adults 18 years or older",
+    "from": "All adults aged ≥18 years at least once during a lifetime",
+    "lead": "Screening is recommended for the following persons:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-b-pregnancy",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Pregnant persons",
+    "from": "All pregnant persons* during each pregnancy",
+    "lead": "Screening is recommended for the following persons:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-b",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Persons with a history of risk, regardless of age",
+    "from": "Everyone with a history of risk for HBV infection",
+    "lead": "Testing is recommended for the following persons:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-b",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Susceptible persons with ongoing risk, regardless of age",
+    "from": "Susceptible persons, regardless of age, with ongoing risk",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-b",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Anyone who asks for a test",
+    "from": "Anyone who requests HBV testing",
+    "lead": "Testing is recommended for the following persons:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-b-tests",
+    "section": "HBV Screening and Testing Recommendations",
+    "population": "Persons screened for hepatitis B for the first time",
+    "from": "During the initial screening, test for HBsAg",
+    "until": "Screening with the three tests",
+    "strength": "recommended"
+   }
+  ],
+  "fingerprint": "aacacb77463a"
+ },
+ {
+  "page": "cdc-hepatitis-c-2020",
+  "publisher": "CDC",
+  "title": "CDC Recommendations for Hepatitis C Screening Among Adults",
+  "date": "2020-04-10",
+  "current": true,
+  "url": "https://www.cdc.gov/mmwr/volumes/69/rr/rr6902a1.htm",
+  "recommendations": [
+   {
+    "topic": "hepatitis-c",
+    "section": "Recommendations",
+    "population": "Adults 18 years or older",
+    "from": "Hepatitis C screening at least once in a lifetime for all adults",
+    "lead": "CDC recommends:",
+    "until": "Hepatitis C screening for all pregnant women",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-c",
+    "section": "Recommendations",
+    "population": "Pregnant women",
+    "from": "Hepatitis C screening for all pregnant women during each pregnancy",
+    "lead": "CDC recommends:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-c",
+    "section": "Recommendations",
+    "population": "Persons with recognized conditions or exposures, regardless of age",
+    "from": "One-time hepatitis C testing regardless of age",
+    "lead": "CDC recommends:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-c",
+    "section": "Recommendations",
+    "population": "Persons with ongoing risk factors",
+    "from": "Routine periodic testing for persons with ongoing risk factors",
+    "lead": "CDC recommends:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hepatitis-c",
+    "section": "Recommendations",
+    "population": "Anyone who asks for a test",
+    "from": "Any person who requests hepatitis C testing",
+    "strength": "recommended"
+   }
+  ],
+  "fingerprint": "3aec956a7a7f"
+ },
+ {
+  "page": "cdc-hiv-2006",
+  "publisher": "CDC",
+  "title": "Revised Recommendations for HIV Testing of Adults, Adolescents, and Pregnant Women in Health-Care Settings",
+  "date": "2006-09-22",
+  "current": true,
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5514a1.htm",
+  "recommendations": [
+   {
+    "topic": "hiv",
+    "section": "Screening for HIV Infection",
+    "population": "Patients 13 to 64 years in all health-care settings",
+    "from": "In all health-care settings, screening for HIV infection should be performed routinely",
+    "until": "In the absence of existing data",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hiv",
+    "section": "Screening for HIV Infection",
+    "population": "Patients starting treatment for tuberculosis",
+    "from": "All patients initiating treatment for TB",
+    "until": "All patients seeking treatment for STDs",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hiv",
+    "section": "Screening for HIV Infection",
+    "population": "Persons at high risk for HIV",
+    "from": "Health-care providers should subsequently test all persons likely to be at high risk",
+    "until": "Health-care providers should encourage",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hiv",
+    "section": "Universal Opt-Out Screening",
+    "population": "Pregnant women",
+    "from": "All pregnant women in the United States should be screened for HIV",
+    "until": "HIV testing must",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hiv",
+    "section": "Rapid Testing During Labor",
+    "population": "Women in labor whose HIV status is not documented",
+    "from": "Any woman with undocumented HIV status at the time of labor",
+    "until": "Reasons for declining",
+    "strength": "recommended"
+   }
+  ],
+  "fingerprint": "8f6a5f5b1bf4"
+ },
+ {
+  "page": "cdc-sti-2021",
+  "publisher": "CDC",
+  "title": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+  "date": "2021-07-23",
+  "current": true,
+  "url": "https://www.cdc.gov/mmwr/volumes/70/rr/rr7004a1.htm",
+  "recommendations": [
+   {
+    "topic": "chlamydia-gonorrhea",
+    "section": "Adolescents: Screening Recommendations",
+    "population": "Sexually active females younger than 25 years",
+    "from": "Routine screening for C. trachomatis infection on an annual basis",
+    "until": "Rectal chlamydial testing",
+    "strength": "recommended"
+   },
+   {
+    "topic": "chlamydia-gonorrhea",
+    "section": "Men Who Have Sex with Men: Screening Recommendations",
+    "population": "Men who have sex with men",
+    "from": "A test for urethral infection* with N. gonorrhoeae and C. trachomatis",
+    "lead": "The following testing is recommended for MSM:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "chlamydia-gonorrhea",
+    "section": "Men Who Have Sex with Men: Screening Recommendations",
+    "population": "Men who have sex with men",
+    "from": "A test for rectal infection* with N. gonorrhoeae and C. trachomatis",
+    "lead": "The following testing is recommended for MSM:",
+    "strength": "recommended"
+   },
+   {
+    "topic": "pharyngeal-chlamydia-testing",
+    "section": "Men Who Have Sex with Men: Screening Recommendations",
+    "population": "Men who have sex with men",
+    "from": "Testing for C. trachomatis pharyngeal infection is not recommended",
+    "strength": "recommended against"
+   },
+   {
+    "topic": "chlamydia-gonorrhea",
+    "section": "Correctional Facilities: Screening Recommendations",
+    "population": "Women 35 years or younger and men younger than 30 years in correctional facilities",
+    "from": "Females aged ≤35 years and males aged <30 years housed",
+    "strength": "recommended"
+   },
+   {
+    "topic": "trichomonas-screening",
+    "section": "Correctional Facilities: Screening Recommendations",
+    "population": "Women 35 years or younger in correctional facilities",
+    "from": "Females aged ≤35 years housed in correctional facilities should be screened for trichomonas",
+    "strength": "recommended"
+   },
+   {
+    "topic": "trichomonas-screening",
+    "section": "Pregnant Women: Screening Recommendations",
+    "population": "Asymptomatic pregnant women",
+    "from": "Evidence does not support routine screening for Trichomonas vaginalis",
+    "until": "Women who report symptoms",
+    "strength": "recommended against"
+   },
+   {
+    "topic": "bacterial-vaginosis",
+    "section": "Pregnant Women: Screening Recommendations",
+    "population": "Asymptomatic pregnant women at high risk for preterm delivery",
+    "from": "Evidence does not support routine screening for BV among asymptomatic",
+    "until": "Symptomatic women should",
+    "strength": "recommended against"
+   },
+   {
+    "topic": "genital-herpes",
+    "section": "Genital Herpes: Diagnostic Considerations",
+    "population": "General population",
+    "from": "HSV-2 serologic screening among the general population is not recommended",
+    "until": "Patients who are at",
+    "strength": "recommended against"
+   },
+   {
+    "topic": "anal-cancer-screening",
+    "section": "Human Papillomavirus Infection: Anal Cancer",
+    "population": "Persons with HIV infection, men who have sex with men without HIV infection, and the general population",
+    "from": "Data are insufficient to recommend routine anal cancer screening with anal cytology in persons",
+    "until": "An annual digital",
+    "strength": "insufficient evidence"
+   },
+   {
+    "topic": "hepatitis-b",
+    "section": "Men Who Have Sex with Men: Screening Recommendations",
+    "population": "Men who have sex with men",
+    "from": "All MSM should be screened with HBsAg",
+    "until": "Vaccination against both",
+    "strength": "recommended"
+   },
+   {
+    "topic": "hiv",
+    "section": "HIV Infection: Screening Recommendations",
+    "population": "Persons at higher risk for HIV, including men who have sex with men",
+    "from": "Persons at higher risk for HIV acquisition, including sexually active gay",
+    "strength": "recommended"
+   }
+  ],
+  "fingerprint": "74aebf983b3d"
+ }
+]
