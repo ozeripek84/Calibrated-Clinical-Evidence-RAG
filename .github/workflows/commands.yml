@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: timeout 60 sh -c 'until ollama list; do sleep 1; done' # the service has just been started
       - run: |
           git clone https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG && cd Calibrated-Clinical-Evidence-RAG
           ollama pull qwen3.5:4b && uv run cce setup
