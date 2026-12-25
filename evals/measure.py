@@ -445,9 +445,9 @@ def everything(model: str) -> dict:
         rows, guideline_rows(answers, "wrong guideline"), best
     )
     result["guidelines"]["wording"] = wording(answers)
-    result["abstracts"] = measure(
-        abstract_rows(run.load(f"abstracts-{run.file_name(model)}")), ["said", "repeated"]
-    )
+    abstracts = f"abstracts-{run.file_name(model)}"
+    if (run.RESULTS / f"{abstracts}.json").exists():  # a second test, not needed for `cce ask`
+        result["abstracts"] = measure(abstract_rows(run.load(abstracts)), ["said", "repeated"])
     return result
 
 
