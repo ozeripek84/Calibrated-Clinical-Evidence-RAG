@@ -7,6 +7,7 @@ import argparse
 import re
 
 import charts
+import measure
 import run
 
 README = run.config.ROOT / "README.md"
@@ -17,6 +18,7 @@ RULE = {
     "certified": "Certified: at most this share of the answers is wrong, in 9 of 10 calibrations",
     "simple, chosen on the test part": "*Control: simple, chosen on the test part itself*",
 }
+TRIED = ("one-question", "prompt-insists-on-both-sides", "each-version-asked-on-its-own")
 TYPE = {
     "recommendation": "One recommendation answers it",
     "insufficient": "The guideline says: not enough evidence",
@@ -142,7 +144,25 @@ def wording(m: dict) -> str:
     return table(head, rows)
 
 
+def development(_: dict) -> str:
+    """Three ways to get both sides of a conflict, tried on the development questions."""
+    asked, rows = {q["id"]: q for q in run.questions("development")}, []
+    for file in TRIED:
+        result = run.load(f"development-{file}")
+        found = {True: [0, 0], False: [0, 0]}
+        for r in result["rows"]:
+            q = asked[r["id"]]
+            good = measure.outcome(q, r["chosen"]) == ("right" if q["cards"] else "silent")
+            count = found[q["type"] == "conflict"]
+            count[0] += good
+            count[1] += 1
+        cells = [f"{good} of {count}" for good, count in found.values()]
+        rows.append([result["variant"].capitalize(), *cells])
+    return table(["Development questions", "Both sides shown", "Other questions right"], rows)
+
+
 BLOCKS = {
+    "development": development,
     "sure": lambda m: sure(m["guidelines"]),
     "calibration": lambda m: calibration(m["guidelines"]),
     "abstention": lambda m: abstention(m["guidelines"]),
