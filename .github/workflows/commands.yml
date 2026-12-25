@@ -18,7 +18,9 @@ jobs:
       - run: |
           git clone https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG && cd Calibrated-Clinical-Evidence-RAG
           ollama pull qwen3.5:4b && uv run cce setup
-          uv run cce ask "Should a 45-year-old woman have a mammogram?"
-          uv run cce ask "Should pregnant women be screened for syphilis?" | tee answer.txt
-          grep -q "^Confidence: " answer.txt # an answer with its confidence, not silence
-          uv run cce ask "Which knee brace is best after a torn ligament?"
+          uv run cce ask "Should a 45-year-old woman have a mammogram?" | tee 1.txt
+          uv run cce ask "Should pregnant women be screened for syphilis?" | tee 2.txt
+          uv run cce ask "Which knee brace is best after a torn ligament?" | tee 3.txt
+          # The first two are in the guidelines: an answer or silence, but with a calibrated number
+          for n in 1 2; do grep -qE "^Confidence: [0-9]+%|[0-9]+% sure" $n.txt; done
+          grep -q "^No answer" 3.txt
