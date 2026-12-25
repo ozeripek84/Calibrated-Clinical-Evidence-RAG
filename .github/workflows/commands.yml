@@ -1,0 +1,18 @@
+# The commands of the README on an empty machine, from the public address. Started by hand:
+#   gh workflow run commands.yml
+name: README commands
+on: workflow_dispatch
+permissions: {}
+jobs:
+  commands:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          git clone https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG && cd Calibrated-Clinical-Evidence-RAG
+          ollama pull qwen3.5:4b && uv run cce setup
+          uv run cce ask "Should a 45-year-old woman have a mammogram?"
+          uv run cce ask "Should pregnant women be screened for syphilis?"
+          uv run cce ask "Which knee brace is best after a torn ligament?"

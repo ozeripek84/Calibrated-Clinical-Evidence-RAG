@@ -4,6 +4,7 @@ uv run python evals/readme.py [--check]
 """
 
 import argparse
+import json
 import re
 
 import charts
@@ -11,6 +12,7 @@ import measure
 import run
 
 README = run.config.ROOT / "README.md"
+BY_HAND = run.config.ROOT / "evals" / "wording_by_hand.json"
 DOCS = run.config.ROOT / "docs"
 RULE = {
     "simple": "Simple: at most this share of the calibration answers was wrong",
@@ -19,6 +21,12 @@ RULE = {
     "simple, chosen on the test part": "*Control: simple, chosen on the test part itself*",
 }
 TRIED = ("one-question", "prompt-insists-on-both-sides", "each-version-asked-on-its-own")
+RAISED = (  # the words of the first under the grade of the second say too much
+    "individual decision, graded insufficient evidence",
+    "recommended, graded individual decision",
+    "recommended, graded insufficient evidence",
+    "recommended against, graded insufficient evidence",
+)
 TYPE = {
     "recommendation": "One recommendation answers it",
     "insufficient": "The guideline says: not enough evidence",
@@ -86,16 +94,23 @@ def calibration(m: dict) -> str:
     return table(head, rows)
 
 
+def share_wrong(r: dict) -> str:
+    """With the interval, if there is anything to draw one from."""
+    if r["wrong of answered"] is None:
+        return "–"
+    if r["wrong of answered"] == 0:
+        return f"0 of {sum(r['answered per run'])}"
+    return f"{100 * r['wrong of answered']:.1f}% ({interval(r['interval'])})"
+
+
 def abstention(m: dict) -> str:
     rows = [
         [
             percent(r["target"]),
             RULE[r["rule"]],
             percent(r["answered"]),
-            percent(r["wrong of asked"]),
-            f"{percent(r['wrong of answered'])} ({interval(r['interval'])})"
-            if r["wrong of answered"] is not None
-            else "–",
+            f"{100 * r['wrong of asked']:.1f}%",
+            share_wrong(r),
         ]
         for r in m["abstention"]
     ]
@@ -144,6 +159,130 @@ def wording(m: dict) -> str:
     return table(head, rows)
 
 
+def headline(m: dict) -> str:
+    """The answer to the one question of this repository, in words."""
+    g = m["guidelines"]
+    best = g["best on the calibration part"]
+    after, said = g["at least 90% sure"]["after"][best], g["at least 90% sure"]["before"]["said"]
+    rule = next(
+        r
+        for r in g["abstention"]
+        if (r["rule"], r["target"]) == (g["shipped rule"]["rule"], g["shipped rule"]["target"])
+    )
+    error = g["shuffled confidence"]["error without any rule"]
+    now = (
+        f"it is right {percent(after['right'])} of the time ({after['answers']} of the "
+        f"{after['of']} test answers)"
+        if after["answers"]
+        else "is something it never says: no test answer is that sure"
+    )
+    return (
+        f"**When the model itself says 90% or more, it is right {percent(said['right'])} of the "
+        f"time. When the calibrated confidence says 90% or more, {now}.** Without a rule for "
+        f"silence, {percent(error)} of the answers are wrong. With the rule, "
+        f"{percent(rule['answered'])} of the test questions get an answer, "
+        f"{percent(rule['wrong of answered'])} of these answers are wrong (95% interval "
+        f"{interval(rule['interval'])}), and {percent(rule['wrong of asked'])} of all questions "
+        f"asked get a wrong answer; the target was {percent(rule['target'])}."
+    )
+
+
+def controls(m: dict) -> str:
+    g, noticed = m["guidelines"], run.load("grades")["changed grade, noticed"]
+    mixed, wrong = g["shuffled confidence"], g["shipped rule"]["wrong guideline"]
+    leak = {r["target"]: r for r in g["abstention"] if "test part" in r["rule"]}
+    fair = {r["target"]: r for r in g["abstention"] if r["rule"] == "simple"}
+    higher = [v for k, v in noticed.items() if k in RAISED]
+    silent = [wrong["asked"] - wrong["answered without the rule"]]
+    silent.append(wrong["asked"] - wrong["answered with the rule"]["mean"])
+    rows = [
+        [
+            "Confidence shuffled among the answers",
+            "It must stop helping",
+            f"AURC {mixed['aurc']:.3f} becomes {spread(mixed['aurc, shuffled'])}; "
+            f"answering everything is {mixed['error without any rule']:.3f}",
+        ],
+        [
+            "Recommendations about something else",
+            "It must stay silent",
+            f"Silent {silent[0]} of {wrong['asked']} times; with the rule, {silent[1]:.1f}",
+        ],
+        [
+            "A text put under a weaker grade, so that it says too much",
+            "The check must notice",
+            f"{sum(n for n, _ in higher)} of {sum(n for _, n in higher)} noticed",
+        ],
+        [
+            "Threshold chosen on the test part itself",
+            "It looks better than it is",
+            "Wrong answers "
+            + "; ".join(
+                f"{percent(leak[t]['wrong of answered'])} instead of "
+                f"{percent(fair[t]['wrong of answered'])} at target {percent(t)}"
+                for t in leak
+            ),
+        ],
+    ]
+    return table(["Something is broken on purpose", "What must happen", "What happened"], rows, 3)
+
+
+def paired(m: dict) -> str:
+    best = charts.NAME[m["best on the calibration part"]]
+    rows = [
+        [charts.NAME[n], f"{r['difference']:+.3f}", "{:+.3f} to {:+.3f}".format(*r["interval"])]
+        for n, r in m["best against the others"].items()
+    ]
+    return table([f'AURC of "{best}" minus AURC of', "Difference", "95% interval"], rows)
+
+
+def search(_: dict) -> str:
+    found = run.load("search")
+    rows = [
+        [name.capitalize(), *row.values()]
+        for name, row in found["all needed cards among the"].items()
+    ]
+    asked = found["questions with an answer"]
+    head = [f"Everything needed is among the ({asked} questions)", "First 1", "First 3", "First 6"]
+    return table(head, rows)
+
+
+def by_hand(m: dict) -> str:
+    """The grade check against the labels in evals/wording_by_hand.json."""
+    labels = json.loads(BY_HAND.read_text())
+    found = {
+        (r["id"], r["run"]): r["wording"]
+        for r in run.load(f"guidelines-{run.file_name(m['model'])}")["rows"]
+        if r["condition"] == "normal" and "wording" in r
+    }
+    rows = []
+    for name, part, then in (
+        ("First 60, check as it was", "first 60", True),
+        ("First 60, corrected check", "first 60", False),
+        ("Next 60, corrected check", "next 60", False),
+    ):
+        pairs = [
+            (
+                r["label"] != "same",
+                (r["check then"] if then else found[r["id"], r["run"]]) != "same",
+            )
+            for r in labels[part]
+        ]
+        changed = [check for label, check in pairs if label]
+        same = [check for label, check in pairs if not label]
+        rows.append([name, f"{sum(changed)} of {len(changed)}", f"{sum(same)} of {len(same)}"])
+    head = ["Sentences read by hand", "Changed strength, noticed", "Same strength, false alarm"]
+    return table(head, rows)
+
+
+def cost(m: dict) -> str:
+    rows = run.load(f"guidelines-{run.file_name(m['model'])}")["rows"]
+    seconds = sum(r["seconds"] for r in rows) / len(rows)
+    return (
+        f"Asking six times is slow: {seconds / 60:.1f} minutes for one question on average "
+        f"({m['machine']}; no graphics card)."
+    )
+
+
 def development(_: dict) -> str:
     """Three ways to get both sides of a conflict, tried on the development questions."""
     asked, rows = {q["id"]: q for q in run.questions("development")}, []
@@ -162,6 +301,12 @@ def development(_: dict) -> str:
 
 
 BLOCKS = {
+    "headline": headline,
+    "controls": controls,
+    "paired": lambda m: paired(m["guidelines"]),
+    "search": search,
+    "by hand": by_hand,
+    "cost": cost,
     "development": development,
     "sure": lambda m: sure(m["guidelines"]),
     "calibration": lambda m: calibration(m["guidelines"]),

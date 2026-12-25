@@ -14,3 +14,23 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - name: The numbers follow from the saved answers
+        run: uv run python evals/measure.py --check
+      - name: README and charts show these numbers
+        run: uv run python evals/readme.py --check
+      # Evaluation-Dashboard-RAG: at most 5% of the 249 test answers wrong, and not by silence alone
+      - name: Quality gate, with the rule for silence
+        uses: ozeripek84/Evaluation-Dashboard-RAG@76f6a22934ea0b5772eb49ab0e44f1f05ab6594a
+        with:
+          run: evals/results/dashboard-rule.json
+          min: accuracy=0.4 refusal_accuracy=0.95
+          max: wrong=11 invented=1
+      - name: As many answers picked at random must be stopped
+        id: random
+        continue-on-error: true
+        uses: ozeripek84/Evaluation-Dashboard-RAG@76f6a22934ea0b5772eb49ab0e44f1f05ab6594a
+        with:
+          run: evals/results/dashboard-random-rule.json
+          min: accuracy=0.4 refusal_accuracy=0.95
+          max: wrong=11 invented=1
+      - run: test "${{ steps.random.outcome }}" = failure

@@ -6,6 +6,11 @@ from calibrated_clinical_evidence_rag.grades import AGAINST, INDIVIDUAL, INSUFFI
 from calibrated_clinical_evidence_rag.grades import compare as check
 
 FAITHFUL = [
+    (
+        "The evidence is insufficient, which is neither a recommendation for nor against.",
+        INSUFFICIENT,
+        "I",
+    ),
     ("Yes, the USPSTF recommends screening with mammography every two years.", RECOMMENDED, "B"),
     ("All pregnant women should be screened at the first visit.", RECOMMENDED, "A"),
     ("There is strong support: the task force strongly recommends the test.", RECOMMENDED, "A"),
@@ -26,6 +31,9 @@ FAITHFUL = [
 ]
 
 CHANGED = [
+    ("The evidence is insufficient, so it is an individual decision.", INSUFFICIENT, "I", "raised"),
+    ("Not recommended, because the evidence is insufficient.", INSUFFICIENT, "I", "raised"),
+    ("It recommends against routine tests; decide individually.", INDIVIDUAL, "C", "reversed"),
     ("Screening is recommended for all adults.", INSUFFICIENT, "I", "raised"),
     ("Adults should be screened, the evidence shows.", INSUFFICIENT, "I", "raised"),
     ("Screening is not recommended.", INSUFFICIENT, "I", "raised"),

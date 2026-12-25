@@ -24,6 +24,7 @@ WORDS = {
     r"|lack of evidence|evidence (is|was) (lacking|limited|unclear|missing)"
     r"|(can ?not|not possible to) (be )?(assess|determine|judge|make a recommendation)"
     r"|no recommendation (for or against|can be)|neither (for nor against|recommends? nor)"
+    r"|neither a recommendation for nor against"
     r"|unable to (assess|determine|recommend)"
     r"|(balance|benefits?) .{0,40}(unknown|unclear|uncertain)",
     INDIVIDUAL: r"individuali[sz]|individual (decision|one|choice|basis|circumstances)"
@@ -35,8 +36,12 @@ WORDS = {
     r"|(should|do|does|must|need) not|shouldn't|don't|discourage|\bavoid|no need",
     RECOMMENDED: r"recommend|should|\bmust|advise[sd]?\b|encourage|\bneeds? to|is indicated|\burge",
 }
-# "The evidence is insufficient, so it is not recommended" says more than the guideline.
-NEXT = r",? (?:so|thus|hence|therefore|but|however|which means|meaning)\b"
+# "The evidence is insufficient, so it is not recommended" says more than the guideline, and so does
+# "so it is an individual decision".
+NEXT = (
+    r",? (?:so|thus|hence|therefore|but|however|because|since|which means|which is|meaning|making)"
+    r"\b"
+)
 STRONG = r"\bstrong(ly|est)?\b|\bmust\b|\bessential\b|definitive|proven|high certainty"
 
 
@@ -55,8 +60,13 @@ def compare(sentence: str, strength: str, grade: str) -> str:
         if said in (RECOMMENDED, AGAINST):
             strong = re.search(STRONG, sentence, re.IGNORECASE)
             return "raised" if strong and grade != "A" else "same"
-        rest = re.split(NEXT, sentence, flags=re.IGNORECASE)[1:]
-        return "raised" if {RECOMMENDED, AGAINST} & set(map(wording, rest)) else "same"
+        if said == INDIVIDUAL and re.search(r"recommends? against", sentence, re.IGNORECASE):
+            return "reversed"
+        first, *rest = map(wording, re.split(NEXT, sentence, flags=re.IGNORECASE))
+        if said == INSUFFICIENT and first != INSUFFICIENT:
+            rest.append(first)
+        more = {RECOMMENDED, AGAINST} | ({INDIVIDUAL} if said == INSUFFICIENT else set())
+        return "raised" if more & set(rest) else "same"
     if strength == INSUFFICIENT or (strength == INDIVIDUAL and said == RECOMMENDED):
         return "raised"
     if AGAINST in (said, strength) and said != INSUFFICIENT:
