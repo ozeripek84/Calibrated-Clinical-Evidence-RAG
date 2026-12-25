@@ -1,0 +1,60 @@
+{
+ "recommendations": 209,
+ "own grade": {
+  "same": 200,
+  "lowered": 6,
+  "raised": 1,
+  "reversed": 1,
+  "unclear": 1
+ },
+ "changed grade, noticed": {
+  "individual decision, graded insufficient evidence": [
+   16,
+   16
+  ],
+  "individual decision, graded recommended": [
+   15,
+   16
+  ],
+  "individual decision, graded recommended against": [
+   16,
+   16
+  ],
+  "insufficient evidence, graded individual decision": [
+   69,
+   69
+  ],
+  "insufficient evidence, graded recommended": [
+   69,
+   69
+  ],
+  "insufficient evidence, graded recommended against": [
+   69,
+   69
+  ],
+  "recommended against, graded individual decision": [
+   30,
+   30
+  ],
+  "recommended against, graded insufficient evidence": [
+   30,
+   30
+  ],
+  "recommended against, graded recommended": [
+   30,
+   30
+  ],
+  "recommended, graded individual decision": [
+   88,
+   94
+  ],
+  "recommended, graded insufficient evidence": [
+   94,
+   94
+  ],
+  "recommended, graded recommended against": [
+   93,
+   94
+  ]
+ }
+}

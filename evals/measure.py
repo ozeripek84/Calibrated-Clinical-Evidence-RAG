@@ -15,12 +15,12 @@ import numpy as np
 import run
 
 from calibrated_clinical_evidence_rag import confidence as c
-from calibrated_clinical_evidence_rag import grades
 
 MODEL = "qwen3.5:4b"  # the README is about this one
 TARGETS = (0.05, 0.1, 0.2)
 RULES = ("simple", "conformal", "certified")
 SHIPPED = ("conformal", 0.05)  # the rule that `cce ask` uses
+DATE = "2026-12-25"  # of the answers
 SPLITS = 1000  # random new splits into calibration and test
 RESAMPLES = 2000  # bootstrap
 
@@ -338,10 +338,8 @@ def wording(answers: dict) -> dict:
     found = {}
     for a in answers["rows"]:
         if a["condition"] == "normal" and a["part"] != "development" and len(a["grades"]) == 1:
-            strength, grade = a["grades"][0]
-            row = found.setdefault(strength, {})
-            result = grades.compare(a["sentence"], strength, grade)
-            row[result] = row.get(result, 0) + 1
+            row = found.setdefault(a["grades"][0][0], {})
+            row[a["wording"]] = row.get(a["wording"], 0) + 1
     return found
 
 
@@ -362,20 +360,28 @@ def ship(rows: list[dict], name: str, model: str) -> None:
     c.SHIPPED.write_text("{\n" + ",\n".join(lines) + "\n}\n")
 
 
-def shipped_rule(rows: list[dict], name: str) -> dict:
-    """The rule that `cce ask` uses, fitted per run, on the test part and on the control."""
-    normal = [r for r in rows if r["condition"] == "normal"]
-    control = Part([r for r in rows if r["condition"] == "wrong guideline"])
-    kept, control_kept = set(), []
-    for number in sorted({r["run"] for r in normal}):
-        cal = Part([r for r in normal if (r["run"], r["part"]) == (number, "calibration")])
-        test = Part([r for r in normal if (r["run"], r["part"]) == (number, "test")])
+def shipped(rows: list[dict], name: str):
+    """The rule that `cce ask` uses, fitted on each run: calibrator, threshold, test part."""
+    for number in sorted({r["run"] for r in rows}):
+        cal, test = (
+            Part([r for r in rows if (r["run"], r["part"]) == (number, part)])
+            for part in ("calibration", "test")
+        )
         calibrator, held_out = fit(name, cal)
-        t = c.threshold(SHIPPED[0], held_out, cal.right, SHIPPED[1], cal.asked)
-        p = calibrator.predict(test.read(name))
-        kept |= {(r["id"], r["run"]) for r, good in zip(test.rows, p >= t, strict=True) if good}
-        control_kept.append(int((calibrator.predict(control.read(name)) >= t).sum()))
-    test_rows = [r for r in normal if r["part"] == "test"]
+        yield calibrator, c.threshold(SHIPPED[0], held_out, cal.right, SHIPPED[1], cal.asked), test
+
+
+def shipped_rule(rows: list[dict], wrong_guideline: list[dict], name: str) -> dict:
+    """What that rule does to the test part, and to the control with the wrong guidelines."""
+    control = Part(wrong_guideline)
+    kept, control_kept = set(), []
+    for calibrator, t, test in shipped(rows, name):
+        given = calibrator.predict(test.read(name)) >= t
+        kept |= {(r["id"], r["run"]) for r, yes in zip(test.rows, given, strict=True) if yes}
+        control_kept.append(
+            int((calibrator.predict(control.read(name)) >= t).sum()) if control.rows else 0
+        )
+    test_rows = [r for r in rows if r["part"] == "test"]
     return {
         "rule": SHIPPED[0],
         "target": SHIPPED[1],
@@ -390,6 +396,45 @@ def shipped_rule(rows: list[dict], name: str) -> dict:
     }
 
 
+def dashboard(rows: list[dict], name: str, model: str) -> dict[str, dict]:
+    """The test part as run files of Evaluation-Dashboard-RAG, for its quality gate in CI: every
+    answer, the answers that the rule lets through, and as many answers picked at random, which
+    the gate must stop."""
+    given = {"no-rule": set(), "rule": set(), "random-rule": set()}
+    draw = np.random.default_rng(7)
+    for calibrator, t, test in shipped(rows, name):
+        yes = calibrator.predict(test.read(name)) >= t
+        for variant, flags in (
+            ("no-rule", yes | True),
+            ("rule", yes),
+            ("random-rule", draw.permutation(yes)),
+        ):
+            given[variant] |= {
+                (r["id"], r["run"]) for r, f in zip(test.rows, flags, strict=True) if f
+            }
+    files = {}
+    for variant, answered in given.items():
+        file = files[variant] = {
+            "project": "Calibrated-Clinical-Evidence-RAG",
+            "name": variant,
+            "date": DATE,
+            "set": "83 test questions, 3 runs",
+            "settings": {"model": model, "confidence": name, "rule": variant, "target": SHIPPED[1]},
+        }
+        if variant == "random-rule":
+            file["control"] = "as many answers as the rule gives, but picked at random"
+        file["rows"] = []
+        for r in rows:
+            if r["part"] == "test":
+                yes = (r["id"], r["run"]) in answered
+                row = {"id": f"{r['id']}-{r['run']}", "group": r["group"], "slice": r["type"]}
+                row |= {"answerable": r["type"] != "not covered", "answered": yes}
+                if row["answerable"]:
+                    row["correct"] = yes and r["outcome"] == "right"
+                file["rows"].append(row)
+    return files
+
+
 def everything(model: str) -> dict:
     answers = run.load(f"guidelines-{run.file_name(model)}")
     rows = guideline_rows(answers)
@@ -397,14 +442,9 @@ def everything(model: str) -> dict:
     result["guidelines"] = measure(rows, list(c.SIGNALS))
     best = result["guidelines"]["best on the calibration part"]
     result["guidelines"]["shipped rule"] = shipped_rule(
-        [r | {"condition": "normal"} for r in rows]
-        + [
-            r | {"condition": "wrong guideline"} for r in guideline_rows(answers, "wrong guideline")
-        ],
-        best,
+        rows, guideline_rows(answers, "wrong guideline"), best
     )
     result["guidelines"]["wording"] = wording(answers)
-    ship(rows, best, model)
     result["abstracts"] = measure(
         abstract_rows(run.load(f"abstracts-{run.file_name(model)}")), ["said", "repeated"]
     )
@@ -420,11 +460,19 @@ def main() -> None:
     args = parser.parse_args()
     name = "measured" if args.model == MODEL else f"measured-{run.file_name(args.model)}"
     result = json.loads(json.dumps(everything(args.model)))
+    rows = guideline_rows(run.load(f"guidelines-{run.file_name(args.model)}"))
+    best = result["guidelines"]["best on the calibration part"]
+    files = {name: result}
+    if args.model == MODEL:
+        files |= {f"dashboard-{k}": v for k, v in dashboard(rows, best, args.model).items()}
     if args.check:
-        if not close(result, run.load(name)):
-            raise SystemExit(f"evals/results/{name}.json is not what the saved answers give")
-        return print(f"{name}.json matches the saved answers")
-    return run.save(name, result)
+        for file, content in files.items():
+            if not close(content, run.load(file)):
+                raise SystemExit(f"evals/results/{file}.json is not what the saved answers give")
+        return print(f"{', '.join(files)}: they match the saved answers")
+    for file, content in files.items():
+        run.save(file, content)
+    return ship(rows, best, args.model)
 
 
 def close(a, b) -> bool:

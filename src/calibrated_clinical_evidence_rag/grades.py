@@ -5,7 +5,7 @@ import re
 RECOMMENDED, INDIVIDUAL = "recommended", "individual decision"
 AGAINST, INSUFFICIENT = "recommended against", "insufficient evidence"
 
-# https://www.uspreventiveservicestaskforce.org/uspstf/about-uspstf/methods-and-processes/grade-definitions
+# https://uspstf.ahrq.gov/uspstf/about-uspstf/methods-and-processes/grade-definitions
 USPSTF_GRADES = {
     "A": RECOMMENDED,
     "B": RECOMMENDED,

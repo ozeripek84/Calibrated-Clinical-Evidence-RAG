@@ -5,6 +5,7 @@ import random
 
 import measure
 import pytest
+import readme
 import run
 
 from calibrated_clinical_evidence_rag import guidelines
@@ -69,6 +70,11 @@ def test_a_run_can_be_stopped_and_shared(cards, model, monkeypatch, tmp_path):
     assert run.run_all(jobs, log, (1, 1), True) == rows and len(calls) == 4 * 6
 
 
+def test_sentences_of_the_model_stay_out_of_the_result_file():
+    row = {"id": 1, "sentence": "Everybody needs it.", "grades": [["insufficient evidence", "I"]]}
+    assert run.checked(row) == {"id": 1, "grades": row["grades"], "wording": "raised"}
+
+
 def test_all_numbers_from_invented_answers():
     """A model that is right three times out of four, and less sure when it is wrong."""
     draw, found = random.Random(0), {r["id"]: r for r in run.load("search")["rows"]}
@@ -87,3 +93,11 @@ def test_all_numbers_from_invented_answers():
     assert table["said"]["after"]["ece"]["mean"] < table["said"]["before"]["ece"]["mean"]
     control = result["shuffled confidence"]
     assert control["aurc"] < control["aurc, shuffled"]["low"]
+
+    files = measure.dashboard(rows, "repeated", "invented")
+    given = {name: sum(r["answered"] for r in f["rows"]) for name, f in files.items()}
+    right = {name: sum(r.get("correct", 0) for r in f["rows"]) for name, f in files.items()}
+    assert given["rule"] == given["random-rule"] < given["no-rule"]
+    assert right["rule"] > right["random-rule"]
+    for block in ("sure", "calibration", "abstention", "splits"):
+        assert readme.BLOCKS[block]({"guidelines": result}).startswith("| ")

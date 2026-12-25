@@ -1,12 +1,16 @@
 """Ask the questions and keep what came back. evals/measure.py turns it into numbers.
 
 uv run python evals/run.py search       which cards are found for every question; no language model
+uv run python evals/run.py grades       the grade check on the guidelines' own words; no model
 uv run python evals/run.py guidelines   the 200 questions: 38 development, 79 calibration, 83 test
 uv run python evals/run.py abstracts    750 questions of PubMedQA
 
 Every question is asked once and then five times more, with the cards in another order, to see
 whether the answer stays the same. A run can be stopped and started again. The cards come from
 evals/results/search.json, so that every model and every machine reads the same ones.
+
+The sentences of the model often repeat a guideline word for word, so they stay in runs/ on the
+machine that asked. The result file holds what the grade check says about each of them.
 """
 
 import argparse
@@ -14,11 +18,12 @@ import json
 import os
 import platform
 import time
+from collections import Counter
 from pathlib import Path
 
 import abstracts
 
-from calibrated_clinical_evidence_rag import answer, config, guidelines, llm
+from calibrated_clinical_evidence_rag import answer, config, grades, guidelines, llm
 from calibrated_clinical_evidence_rag.answer import Reply
 
 RESULTS = Path(__file__).parent / "results"
@@ -97,6 +102,34 @@ def search() -> dict:
     }
 
 
+def grade_check() -> dict:
+    """The words of all recommendations against their own grade: is it the same? And each of them
+    under the grade of a weaker or an opposite one, as if somebody had changed it: is it noticed?"""
+    cards = guidelines.load()
+    own = Counter(grades.compare(c.text, c.strength, c.grade) for c in cards)
+    changed = {}
+    for card in cards:
+        for strength in grades.WORDS:
+            if strength != card.strength:
+                row = changed.setdefault(f"{card.strength}, graded {strength}", [0, 0])
+                row[0] += grades.compare(card.text, strength, "") != "same"
+                row[1] += 1
+    return {
+        "recommendations": len(cards),
+        "own grade": dict(own),
+        "changed grade, noticed": dict(sorted(changed.items())),
+    }
+
+
+def checked(row: dict) -> dict:
+    """Without the sentence, but with what the grade check says about it."""
+    sentence = row["sentence"]
+    row = {key: value for key, value in row.items() if key != "sentence"}
+    if len(row.get("grades", [])) == 1:
+        row["wording"] = grades.compare(sentence, *row["grades"][0])
+    return row
+
+
 def plan(what: str, part: str | None, runs: int) -> list[tuple[dict, str, int, list[str] | None]]:
     """(question, condition, run, cards). The control needs one run, and only on the test part."""
     if what == "abstracts":
@@ -160,7 +193,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("what", choices=["search", "guidelines", "abstracts"])
+    parser.add_argument("what", choices=["search", "grades", "guidelines", "abstracts"])
     parser.add_argument("--part", choices=["development", "calibration", "test"])
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--share", default="1/1", help="2/8: the second eighth of the questions")
@@ -169,6 +202,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.what == "search":
         return save("search", search())
+    if args.what == "grades":
+        return save("grades", grade_check())
     jobs = plan(args.what, args.part, args.runs)
     calls = len(jobs) * (1 if args.once else 1 + answer.SAMPLES)
     llm.confirm(args.yes, calls, calls * 1200, calls * 60)
@@ -178,6 +213,7 @@ def main() -> None:
     if len(rows) < len(jobs):
         print(f"{len(rows)} of {len(jobs)} rows; put all logs together and run again to save them")
         return None
+    rows = [checked(row) for row in rows]
     return save(name, {"model": config.LLM_MODEL, "machine": MACHINE, "rows": rows})
 
 
