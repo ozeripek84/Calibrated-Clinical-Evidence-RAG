@@ -15,6 +15,7 @@ from calibrated_clinical_evidence_rag.guidelines import Card
 
 SAMPLES = 5  # how often the question is asked again to see whether the answer stays the same
 SAMPLE_TEMPERATURE = 0.8
+LONGEST = 100  # words of a card that the model reads; 4 of the 209 cards have more
 
 SYSTEM = """You answer questions from guideline recommendations. You get a question and numbered \
 recommendations. Each one has a publisher, a date, the people it is for, a grade and a text.
@@ -57,9 +58,10 @@ class Reply:
 
 def show(number: int, card: Card) -> str:
     version = "current" if card.current else "older version, replaced since"
+    text = " ".join(card.text.split()[:LONGEST])
     return (
         f"[{number}] {card.publisher}, {card.title}, {card.date[:4]} ({version})\n"
-        f"For: {card.population}\nGrade: {card.grade}\n{card.text}"
+        f"For: {card.population}\nGrade: {card.grade}\n{text}"
     )
 
 

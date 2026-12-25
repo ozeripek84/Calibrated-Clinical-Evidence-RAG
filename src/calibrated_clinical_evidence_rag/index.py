@@ -1,9 +1,10 @@
 """Search over the cards with Qdrant, embedded: a folder on disk, no server.
 
-Two searches look at every question: one by meaning (vectors) and one by words (BM25). Their
-results are merged by rank. Where they agree is also a signal for the confidence of an answer.
+The search by meaning (vectors) puts the cards in order. A second search, by words (BM25), does not
+change the order; where it agrees is a signal for the confidence of an answer.
 """
 
+import atexit
 import re
 import shutil
 from collections import Counter
@@ -18,7 +19,7 @@ from calibrated_clinical_evidence_rag.guidelines import Card
 
 NAME = "cards"
 SHOWN = 6  # cards that the model reads
-DEPTH = 20  # results of each search that are merged
+DEPTH = 20  # results of the search by words that count
 STOP = set("a an and are as at be by do does for from has have in is it of on or the to who with "
            "what which when should can i my me if they their".split())  # fmt: skip
 
@@ -26,10 +27,9 @@ STOP = set("a an and are as at be by do does for from has have in is it of on or
 @dataclass(frozen=True)
 class Hit:
     card: Card
-    score: float  # merged
     meaning: float  # cosine similarity
-    meaning_rank: int  # from 1; DEPTH + 1: not found by this search
-    words_rank: int
+    meaning_rank: int  # from 1
+    words_rank: int  # DEPTH + 1: not among the first DEPTH
 
 
 def words(text: str) -> list[str]:
@@ -77,21 +77,20 @@ class Index:
         self.client.upsert(NAME, points)
 
     def search(self, question: str, limit: int = SHOWN) -> list[Hit]:
-        def one(query, using: str) -> dict[str, tuple[int, float, Card]]:
-            points = self.client.query_points(NAME, query=query, using=using, limit=DEPTH).points
-            return {p.payload["id"]: (rank, p.score, Card(**p.payload))
-                    for rank, p in enumerate(points, 1)}  # fmt: skip
+        def find(query, using: str, count: int) -> list:
+            return self.client.query_points(NAME, query=query, using=using, limit=count).points
 
-        meaning = one(self.embed(question, query=True).tolist(), "meaning")
-        by_words = one(sparse(question), "words")
-        missing = (DEPTH + 1, 0.0, None)
-        hits = []
-        for key in meaning | by_words:
-            m_rank, m_score, card = meaning.get(key, missing)
-            w_rank, _, w_card = by_words.get(key, missing)
-            score = 1 / (60 + m_rank) + 1 / (60 + w_rank)
-            hits.append(Hit(card or w_card, score, m_score, m_rank, w_rank))
-        return sorted(hits, key=lambda h: (-h.score, h.card.id))[:limit]
+        by_words = [p.id for p in find(sparse(question), "words", DEPTH)]
+        by_meaning = find(self.embed(question, query=True).tolist(), "meaning", limit)
+        return [
+            Hit(
+                Card(**p.payload),
+                p.score,
+                rank,
+                by_words.index(p.id) + 1 if p.id in by_words else DEPTH + 1,
+            )
+            for rank, p in enumerate(by_meaning, 1)
+        ]
 
 
 def build(cards: list[Card]) -> None:
@@ -105,4 +104,6 @@ def build(cards: list[Card]) -> None:
 def index() -> Index:
     if not (config.DATA / "qdrant").exists():
         raise SystemExit("No index yet. Run: uv run cce setup")
-    return Index(QdrantClient(path=str(config.DATA / "qdrant")))
+    client = QdrantClient(path=str(config.DATA / "qdrant"))
+    atexit.register(client.close)
+    return Index(client)

@@ -15,8 +15,12 @@ dependencies = [
     "python-dotenv>=1.0",
     "qdrant-client>=1.21",
     "scikit-learn>=1.10",
-    "tokenizers>=0.23,<2",
+    "scipy>=1.16",
+    "tokenizers>=0.23,<1",
 ]
+
+[project.scripts]
+cce = "calibrated_clinical_evidence_rag.cli:main"
 
 [project.urls]
 Repository = "https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG"

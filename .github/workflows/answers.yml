@@ -1,0 +1,116 @@
+# The long measurement with an open 4B model, on GitHub's own machines. Started by hand:
+#   gh workflow run answers.yml -f what=guidelines -f shares=8
+# Every job answers its share of the questions; the last job puts the logs together and writes the
+# file for evals/results. A job that runs out of time keeps its log. To go on from there:
+#   gh workflow run answers.yml -f what=guidelines -f shares=8 -f resume=<id of the unfinished run>
+name: Measure answers
+on:
+  workflow_dispatch:
+    inputs:
+      what: {type: choice, options: [guidelines, abstracts], default: guidelines}
+      options: {description: "More options for evals/run.py, such as --part development --once", default: ""}
+      shares: {description: Into how many jobs the questions are split, default: "8"}
+      resume: {description: Go on from the logs of this run, default: ""}
+      model: {default: "qwen3.5:4b"}
+permissions:
+  contents: read
+  actions: read # the logs of an earlier run
+env:
+  LLM_PROVIDER: ollama
+  LLM_MODEL: ${{ inputs.model }}
+  LLM_EFFORT: none
+  OLLAMA_VERSION: 0.40.26
+  OLLAMA_CONTEXT_LENGTH: 4096
+  WHAT: ${{ inputs.what }}
+  OPTIONS: ${{ inputs.options }}
+  SHARES: ${{ inputs.shares }}
+  MACHINE: GitHub Actions, ubuntu-24.04, 4 cores, 16 GB
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      shares: ${{ steps.shares.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - id: shares
+        run: echo "list=$(seq -s, 1 "$SHARES" | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: data
+          key: pages-${{ hashFiles('src/**/sources.json', 'src/**/guidelines.py') }}
+          restore-keys: pages- # pages that are already there are not fetched again
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: uv run cce setup
+  share:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8 # leaves machines free for other work of the same account
+      matrix:
+        share: ${{ fromJSON(needs.prepare.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: pages-${{ hashFiles('src/**/sources.json', 'src/**/guidelines.py') }}
+          fail-on-cache-miss: true
+      - name: Start the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama
+          nohup ollama serve > ollama.log 2>&1 &
+          sleep 5
+          ollama pull "$LLM_MODEL"
+          ollama list
+          ollama show "$LLM_MODEL" | head -20
+      - if: inputs.resume != ''
+        uses: actions/download-artifact@v8
+        with:
+          pattern: log-*
+          path: earlier
+          run-id: ${{ inputs.resume }}
+          github-token: ${{ github.token }}
+      - if: inputs.resume != ''
+        run: | # a line that was cut off when the time ran out is left out
+          mkdir runs
+          grep -h '}$' earlier/*/*.jsonl > "runs/$(basename "$(find earlier -name '*.jsonl' | head -1)")"
+          wc -l runs/*.jsonl
+      - run: uv run python evals/run.py "$WHAT" $OPTIONS --share "${{ matrix.share }}/$SHARES"
+        timeout-minutes: 320 # a job ends after 6 hours; the log must be saved before
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: log-${{ matrix.share }}
+          path: runs/*.jsonl
+          retention-days: 3
+  result:
+    needs: share
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: pages-${{ hashFiles('src/**/sources.json', 'src/**/guidelines.py') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v8
+        with:
+          path: logs
+      - run: |
+          mkdir runs
+          name=$(basename "$(find logs -name '*.jsonl' | head -1)")
+          grep -h '}$' logs/*/*.jsonl > "runs/$name"
+          wc -l "runs/$name"
+          uv run python evals/run.py "$WHAT" $OPTIONS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: result
+          path: evals/results/${{ inputs.what }}-*.json
+          retention-days: 3
