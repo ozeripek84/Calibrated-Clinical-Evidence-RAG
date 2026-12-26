@@ -5,6 +5,22 @@
 
 [![CI](https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/ozeripek84/Calibrated-Clinical-Evidence-RAG/actions/workflows/ci.yml)
 
+## Purpose
+
+- **The problem.** Many systems write a confidence next to an answer, and hardly anybody checks it. A reader who sees a high number
+  stops looking for the mistake.
+- **The data.** Questions about recommendations in public prevention guidelines, each with a known right answer or with silence as the
+  right answer. The saved answers of a small open model are in this repository; the texts of the guidelines are not.
+- **The method.** Three signals of confidence: the model's own number, the search, and asking the same question again. A curve learned on
+  separate questions turns a signal into a probability, and a rule decides when to stay silent.
+- **What I learned.** The number that a model gives itself says little. Whether it gives the same answer again says much more here, but
+  not on every task. It has to be measured.
+
+[walkthrough.ipynb](walkthrough.ipynb) teaches the way there step by step: the measures by hand, calibration without a leak, the rule for
+silence, and what so few questions can prove. `uv run --group notebook jupyter lab walkthrough.ipynb` opens it; no model is needed.
+
+## The question
+
 A confident wrong answer is the most dangerous one in health care, and the confidence score that many systems write
 next to an answer is rarely checked. This repository asks one question of a RAG system over prevention guidelines:
 when it says that it is 90% sure, is it right 90% of the time, and does it stay silent when it is not sure?
