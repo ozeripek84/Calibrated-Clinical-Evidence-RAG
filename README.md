@@ -25,6 +25,8 @@ flowchart LR
 
 ## Results
 
+**The model is small, on purpose.** The answers were written by `qwen3.5:4b`, a small open model that runs without a graphics card. The method carries the score: the same model is right 77% of the time when it says itself that it is sure, and 98% when it gives the same answer again and again. I expect a stronger model to be able to answer more of the questions, but that was not measured, and its confidence would have to be calibrated anew.
+
 <!-- headline -->
 **When the model itself says 90% or more, it is right 77% of the time. When the calibrated confidence says 90% or more, it is right 98% of the time (63 of the 201 test answers in three runs).** Without a rule for silence, 27% of the answers are wrong. With the rule, 37% of the test questions get an answer, 5% of these answers are wrong (95% interval 1% to 12%), and 2% of all questions asked get a wrong answer; the target was 5%.
 <!-- /headline -->
